@@ -1,6 +1,5 @@
 # Every path lists its owner and a review partner (nobody can approve their own PR).
 # Partners: Arushi <-> Simran, Purva <-> Gayatri.
-# TODO: Replace @gaikwad0310 with Purva's GitHub username.
 
 # Arushi (owner) + Simran (review partner)
 /backend/pom.xml @ARUSHIGULBHILE @simranbhosale19
