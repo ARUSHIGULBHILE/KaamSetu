@@ -1,0 +1,40 @@
+# Every path lists its owner and a review partner (nobody can approve their own PR).
+# Partners: Arushi <-> Simran, Purva <-> Gayatri.
+# TODO: Replace @PURVA_USERNAME_HERE with Purva's GitHub username.
+
+# Arushi (owner) + Simran (review partner)
+/backend/pom.xml @ARUSHIGULBHILE @simranbhosale19
+/backend/src/main/resources/ @ARUSHIGULBHILE @simranbhosale19
+/backend/src/main/resources/db/migration/ @ARUSHIGULBHILE @simranbhosale19
+/backend/src/main/java/com/kaamsetu/user/ @ARUSHIGULBHILE @simranbhosale19
+/backend/src/main/java/com/kaamsetu/admin/ @ARUSHIGULBHILE @simranbhosale19
+/backend/src/main/java/com/kaamsetu/common/ @ARUSHIGULBHILE @simranbhosale19
+/backend/src/main/java/com/kaamsetu/auth/ @ARUSHIGULBHILE @simranbhosale19
+/backend/src/main/java/com/kaamsetu/security/ @ARUSHIGULBHILE @simranbhosale19
+/scripts/ @ARUSHIGULBHILE @simranbhosale19
+/.github/ @ARUSHIGULBHILE @simranbhosale19
+/docs/api-contract.md @ARUSHIGULBHILE @simranbhosale19
+
+# Simran (owner) + Arushi (review partner)
+/backend/src/main/java/com/kaamsetu/job/ @simranbhosale19 @ARUSHIGULBHILE
+/backend/src/main/java/com/kaamsetu/application/ @simranbhosale19 @ARUSHIGULBHILE
+/backend/src/main/java/com/kaamsetu/review/ @simranbhosale19 @ARUSHIGULBHILE
+/backend/src/main/java/com/kaamsetu/report/ @simranbhosale19 @ARUSHIGULBHILE
+/postman/ @simranbhosale19 @ARUSHIGULBHILE
+
+# Purva (owner) + Gayatri (review partner)
+/mobile/lib/core/ @PURVA_USERNAME_HERE @GayatriRavindrakale
+/mobile/lib/l10n/ @PURVA_USERNAME_HERE @GayatriRavindrakale
+/mobile/pubspec.yaml @PURVA_USERNAME_HERE @GayatriRavindrakale
+/mobile/android/ @PURVA_USERNAME_HERE @GayatriRavindrakale
+/mobile/lib/features/profile/ @PURVA_USERNAME_HERE @GayatriRavindrakale
+/mobile/lib/shared/ @PURVA_USERNAME_HERE @GayatriRavindrakale
+/mobile/lib/features/auth/ @PURVA_USERNAME_HERE @GayatriRavindrakale
+/mobile/lib/features/worker/ @PURVA_USERNAME_HERE @GayatriRavindrakale
+
+# Gayatri (owner) + Purva (review partner)
+/mobile/lib/features/employer/ @GayatriRavindrakale @PURVA_USERNAME_HERE
+/design/ @GayatriRavindrakale @PURVA_USERNAME_HERE
+
+# Arushi (owner) + Purva (review partner)
+/mobile/lib/features/admin/ @ARUSHIGULBHILE @PURVA_USERNAME_HERE

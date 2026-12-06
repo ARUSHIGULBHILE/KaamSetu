@@ -22,3 +22,5 @@ Backend: Spring Boot + MySQL.
 ## Setup
 
 Setup instructions will be added as development progresses.
+
+- [Team plan](TEAM_PLAN_LINK_HERE)
