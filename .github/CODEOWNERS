@@ -1,6 +1,6 @@
 # Every path lists its owner and a review partner (nobody can approve their own PR).
 # Partners: Arushi <-> Simran, Purva <-> Gayatri.
-# TODO: Replace @PURVA_USERNAME_HERE with Purva's GitHub username.
+# TODO: Replace @gaikwad0310 with Purva's GitHub username.
 
 # Arushi (owner) + Simran (review partner)
 /backend/pom.xml @ARUSHIGULBHILE @simranbhosale19
@@ -23,18 +23,18 @@
 /postman/ @simranbhosale19 @ARUSHIGULBHILE
 
 # Purva (owner) + Gayatri (review partner)
-/mobile/lib/core/ @PURVA_USERNAME_HERE @GayatriRavindrakale
-/mobile/lib/l10n/ @PURVA_USERNAME_HERE @GayatriRavindrakale
-/mobile/pubspec.yaml @PURVA_USERNAME_HERE @GayatriRavindrakale
-/mobile/android/ @PURVA_USERNAME_HERE @GayatriRavindrakale
-/mobile/lib/features/profile/ @PURVA_USERNAME_HERE @GayatriRavindrakale
-/mobile/lib/shared/ @PURVA_USERNAME_HERE @GayatriRavindrakale
-/mobile/lib/features/auth/ @PURVA_USERNAME_HERE @GayatriRavindrakale
-/mobile/lib/features/worker/ @PURVA_USERNAME_HERE @GayatriRavindrakale
+/mobile/lib/core/ @gaikwad0310 @GayatriRavindrakale
+/mobile/lib/l10n/ @gaikwad0310 @GayatriRavindrakale
+/mobile/pubspec.yaml @gaikwad0310 @GayatriRavindrakale
+/mobile/android/ @gaikwad0310 @GayatriRavindrakale
+/mobile/lib/features/profile/ @gaikwad0310 @GayatriRavindrakale
+/mobile/lib/shared/ @gaikwad0310 @GayatriRavindrakale
+/mobile/lib/features/auth/ @gaikwad0310 @GayatriRavindrakale
+/mobile/lib/features/worker/ @gaikwad0310 @GayatriRavindrakale
 
 # Gayatri (owner) + Purva (review partner)
-/mobile/lib/features/employer/ @GayatriRavindrakale @PURVA_USERNAME_HERE
-/design/ @GayatriRavindrakale @PURVA_USERNAME_HERE
+/mobile/lib/features/employer/ @GayatriRavindrakale @gaikwad0310
+/design/ @GayatriRavindrakale @gaikwad0310
 
 # Arushi (owner) + Purva (review partner)
-/mobile/lib/features/admin/ @ARUSHIGULBHILE @PURVA_USERNAME_HERE
+/mobile/lib/features/admin/ @ARUSHIGULBHILE @gaikwad0310
