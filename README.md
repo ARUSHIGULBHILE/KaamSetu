@@ -22,3 +22,4 @@ Backend: Spring Boot + MySQL.
 ## Setup
 
 Setup instructions will be added as development progresses.
+

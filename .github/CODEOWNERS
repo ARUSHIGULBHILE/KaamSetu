@@ -1,0 +1,39 @@
+# Every path lists its owner and a review partner (nobody can approve their own PR).
+# Partners: Arushi <-> Simran, Purva <-> Gayatri.
+
+# Arushi (owner) + Simran (review partner)
+/backend/pom.xml @ARUSHIGULBHILE @simranbhosale19
+/backend/src/main/resources/ @ARUSHIGULBHILE @simranbhosale19
+/backend/src/main/resources/db/migration/ @ARUSHIGULBHILE @simranbhosale19
+/backend/src/main/java/com/kaamsetu/user/ @ARUSHIGULBHILE @simranbhosale19
+/backend/src/main/java/com/kaamsetu/admin/ @ARUSHIGULBHILE @simranbhosale19
+/backend/src/main/java/com/kaamsetu/common/ @ARUSHIGULBHILE @simranbhosale19
+/backend/src/main/java/com/kaamsetu/auth/ @ARUSHIGULBHILE @simranbhosale19
+/backend/src/main/java/com/kaamsetu/security/ @ARUSHIGULBHILE @simranbhosale19
+/scripts/ @ARUSHIGULBHILE @simranbhosale19
+/.github/ @ARUSHIGULBHILE @simranbhosale19
+/docs/api-contract.md @ARUSHIGULBHILE @simranbhosale19
+
+# Simran (owner) + Arushi (review partner)
+/backend/src/main/java/com/kaamsetu/job/ @simranbhosale19 @ARUSHIGULBHILE
+/backend/src/main/java/com/kaamsetu/application/ @simranbhosale19 @ARUSHIGULBHILE
+/backend/src/main/java/com/kaamsetu/review/ @simranbhosale19 @ARUSHIGULBHILE
+/backend/src/main/java/com/kaamsetu/report/ @simranbhosale19 @ARUSHIGULBHILE
+/postman/ @simranbhosale19 @ARUSHIGULBHILE
+
+# Purva (owner) + Gayatri (review partner)
+/mobile/lib/core/ @gaikwad0310 @GayatriRavindrakale
+/mobile/lib/l10n/ @gaikwad0310 @GayatriRavindrakale
+/mobile/pubspec.yaml @gaikwad0310 @GayatriRavindrakale
+/mobile/android/ @gaikwad0310 @GayatriRavindrakale
+/mobile/lib/features/profile/ @gaikwad0310 @GayatriRavindrakale
+/mobile/lib/shared/ @gaikwad0310 @GayatriRavindrakale
+/mobile/lib/features/auth/ @gaikwad0310 @GayatriRavindrakale
+/mobile/lib/features/worker/ @gaikwad0310 @GayatriRavindrakale
+
+# Gayatri (owner) + Purva (review partner)
+/mobile/lib/features/employer/ @GayatriRavindrakale @gaikwad0310
+/design/ @GayatriRavindrakale @gaikwad0310
+
+# Arushi (owner) + Purva (review partner)
+/mobile/lib/features/admin/ @ARUSHIGULBHILE @gaikwad0310

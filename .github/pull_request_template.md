@@ -1,20 +1,14 @@
-## Contributor
-Name:
+## What changed
 
-## What changed?
-Describe the work completed.
+<!-- Describe what changed in this pull request. -->
 
-## Files or modules changed
-List the files modified.
+## How I tested it
 
-## How did you test it?
-Mention the tests performed.
+<!-- Describe the tests or manual checks you ran. -->
 
 ## Checklist
-- [ ] I worked on my assigned branch.
-- [ ] I followed the folder ownership rules.
-- [ ] No passwords, API keys or real user data were committed.
-- [ ] The API contract was not changed without team agreement.
-- [ ] My code builds and runs.
-- [ ] I checked for merge conflicts.
-- [ ] Screenshots attached if UI was changed.
+
+- [ ] I edited only my own folders
+- [ ] No passwords, keys or real user data
+- [ ] The API contract did not change (or the team agreed in the chat)
+- [ ] Screenshots attached for screens
