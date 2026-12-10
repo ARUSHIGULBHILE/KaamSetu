@@ -1,6 +1,8 @@
 package com.kaamsetu.user;
 
+import com.kaamsetu.common.StatusResponse;
 import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -27,6 +29,11 @@ public class UserController {
     @PutMapping("/me")
     public UserProfileResponse updateMyProfile(@Valid @RequestBody UpdateProfileRequest request) {
         return userService.updateCurrentUserProfile(request);
+    }
+
+    @DeleteMapping("/me")
+    public StatusResponse deleteMyAccount() {
+        return userService.deleteCurrentUserAccount();
     }
 
     @GetMapping("/{id}")

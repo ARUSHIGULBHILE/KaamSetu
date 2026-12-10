@@ -2,12 +2,16 @@
 **/application-local.yml
 **/application-test.yml
 .env
+scripts/deploy/.env
 *.jks
 *.keystore
 **/key.properties
 .env.*
+!.env.example
 *.pem
 *.log
+backups/
+*.sql.gz
 
 # Java / Maven
 **/target/

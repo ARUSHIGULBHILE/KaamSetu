@@ -93,6 +93,26 @@ class GlobalExceptionHandlerTest {
                 .andExpect(jsonPath("$.error.message", not(containsString("SecretDbException"))));
     }
 
+    @Test
+    void mapsMalformedJsonMissingRouteAndWrongMethodWithout500() throws Exception {
+        mockMvc.perform(post("/test-errors/validate")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{bad-json"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error.code").value("VALIDATION_FAILED"))
+                .andExpect(jsonPath("$.error.message").value("Malformed JSON request"));
+
+        mockMvc.perform(get("/test-errors/does-not-exist"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.error.code").value("NOT_FOUND"))
+                .andExpect(jsonPath("$.error.message").value("Endpoint not found"));
+
+        mockMvc.perform(get("/test-errors/validate"))
+                .andExpect(status().isMethodNotAllowed())
+                .andExpect(jsonPath("$.error.code").value("VALIDATION_FAILED"))
+                .andExpect(jsonPath("$.error.message").value("HTTP method not supported"));
+    }
+
     @RestController
     @RequestMapping("/test-errors")
     static class TestController {

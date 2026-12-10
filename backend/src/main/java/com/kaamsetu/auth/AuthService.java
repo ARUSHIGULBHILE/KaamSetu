@@ -10,6 +10,7 @@ import com.kaamsetu.user.Role;
 import com.kaamsetu.user.User;
 import com.kaamsetu.user.UserProfileResponse;
 import com.kaamsetu.user.UserRepository;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -84,7 +85,13 @@ public class AuthService {
         user.setConsentVersion(request.consentVersion().trim());
         user.setConsentAcceptedAt(now);
 
-        User saved = userRepository.save(user);
+        User saved;
+        try {
+            saved = userRepository.save(user);
+        } catch (DataIntegrityViolationException ex) {
+            // Handle concurrent duplicate-phone race safely at the DB unique constraint boundary.
+            throw new ApiException(ErrorCode.PHONE_TAKEN, "Phone number is already registered");
+        }
         String token = jwtService.generateToken(saved.getId(), saved.getRole());
         RatingProvider.RatingSummary rating = new RatingProvider.RatingSummary(0.0, 0L);
         return new AuthResponse(token, UserProfileResponse.from(saved, rating));
@@ -95,7 +102,7 @@ public class AuthService {
         User user = userRepository.findByPhone(request.phone().trim())
                 .orElseThrow(() -> new ApiException(ErrorCode.UNAUTHORIZED, "Invalid phone or password"));
 
-        if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+        if (user.getDeletedAt() != null || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             throw new ApiException(ErrorCode.UNAUTHORIZED, "Invalid phone or password");
         }
         if (user.isBlocked()) {
