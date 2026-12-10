@@ -22,6 +22,10 @@ spring:
 
 app:
   min-version: 1.0.0
+  seed: ${APP_SEED:false}
+  admin:
+    phone: ${ADMIN_PHONE:}
+    password: ${ADMIN_PASSWORD:}
   jwt:
     secret: ${JWT_SECRET}
     expiration-days: 7

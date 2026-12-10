@@ -34,7 +34,7 @@ public class JwtService {
 
     // Refuse to start the app with a missing, blank, or weak (< 32 bytes) JWT secret.
     @PostConstruct
-    void init() {
+    public void init() {
         if (secret == null || secret.isBlank()) {
             throw new IllegalStateException("app.jwt.secret must be set and not blank");
         }
