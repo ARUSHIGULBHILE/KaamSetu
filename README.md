@@ -94,3 +94,22 @@ Expected response:
 - **Flyway migration error:** Never edit an already-applied `V1__init.sql`. Check the error message and `flyway_schema_history`; if local setup failed on an empty/broken schema, fix the underlying MySQL/config issue (or recreate your local `kaamsetu` database via `scripts/create-database.sql` if only local dev data exists).
 - **`401 Unauthorized` on everything:** Protected routes require `Authorization: Bearer <token>` from `POST /api/auth/login` or `POST /api/auth/register`. Only `/api/health`, `/api/auth/register`, and `/api/auth/login` are public without a token. If `/api/health` returns `401`, check that `SecurityConfig` is active in the running build.
 
+## Docker & Server Deployment
+
+Use [scripts/deploy/](scripts/deploy/) to run MySQL 8, the Spring Boot backend (`prod` profile), and Caddy 2 (automatic HTTPS reverse proxy) in Docker Compose:
+
+1. Ensure DNS for your domain (`DOMAIN`) points to your server with ports `80` and `443` open. MySQL (`3306`) stays on the internal Docker network only and is not exposed publicly.
+2. Copy [scripts/deploy/.env.example](scripts/deploy/.env.example) to `scripts/deploy/.env` (git-ignored) and fill in real values for `DOMAIN`, `MYSQL_ROOT_PASSWORD`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, a 32+ byte `JWT_SECRET`, `ADMIN_PHONE`, and `ADMIN_PASSWORD`.
+3. On the server, deploy or update with:
+   ```bash
+   chmod +x scripts/deploy/deploy.sh
+   ./scripts/deploy/deploy.sh
+   ```
+   (Or run `cd scripts/deploy && docker compose up -d --build`.)
+4. Verify the HTTPS endpoint:
+   ```bash
+   curl https://<your-domain>/api/health
+   ```
+   After the initial `ADMIN` account is created, sign in and call `POST /api/auth/change-password` to clear `mustChangePassword`.
+
+
