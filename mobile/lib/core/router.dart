@@ -1,0 +1,80 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+import 'auth_state.dart';
+import '../features/auth/splash_screen.dart';
+import '../features/auth/login_screen.dart';
+import '../features/auth/register_screen.dart';
+import '../features/worker/job_list_screen.dart';
+import '../features/worker/job_detail_screen.dart';
+import '../features/worker/my_applications_screen.dart';
+import '../features/profile/profile_screen.dart';
+
+GoRouter buildRouter(AuthState auth) => GoRouter(
+      refreshListenable: auth,
+      initialLocation: '/splash',
+      redirect: (context, state) {
+        final loc = state.matchedLocation;
+        if (loc == '/splash') return null;
+        if (auth.loading) return null;
+        final onAuthPage = loc == '/login' || loc == '/register';
+        if (!auth.isLoggedIn) return onAuthPage ? null : '/login';
+        if (onAuthPage) return '/home';
+        return null;
+      },
+      routes: [
+        GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
+        GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
+        GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
+        GoRoute(path: '/home', builder: (_, _) => const RoleHome()),
+        GoRoute(
+          path: '/jobs/:id',
+          builder: (_, s) =>
+              JobDetailScreen(jobId: int.parse(s.pathParameters['id']!)),
+        ),
+        GoRoute(
+          path: '/my-applications',
+          builder: (_, _) => const MyApplicationsScreen(),
+        ),
+        GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen(),
+        ),
+      ],
+    );
+
+class RoleHome extends StatelessWidget {
+  const RoleHome({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final role = context.watch<AuthState>().user?.role;
+    switch (role) {
+      case 'WORKER':
+        return const JobListScreen();
+      case 'EMPLOYER':
+        return const _Placeholder('Employer home (Gayatri)');
+      case 'ADMIN':
+        return const _Placeholder('Admin home (Arushi)');
+      default:
+        return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+  }
+}
+
+class _Placeholder extends StatelessWidget {
+  final String title;
+  const _Placeholder(this.title);
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(
+          title: Text(title),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.logout),
+              onPressed: () => context.read<AuthState>().logout(),
+            ),
+          ],
+        ),
+        body: Center(child: Text(title)),
+      );
+}
