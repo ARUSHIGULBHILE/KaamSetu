@@ -2,6 +2,8 @@ package com.kaamsetu.auth;
 
 import com.kaamsetu.common.ApiException;
 import com.kaamsetu.common.ErrorCode;
+import com.kaamsetu.common.StatusResponse;
+import com.kaamsetu.security.CurrentUser;
 import com.kaamsetu.security.JwtService;
 import com.kaamsetu.user.RatingProvider;
 import com.kaamsetu.user.Role;
@@ -23,18 +25,21 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final RatingProvider ratingProvider;
+    private final CurrentUser currentUser;
 
     public AuthService(
             UserRepository userRepository,
             InviteCodeRepository inviteCodeRepository,
             PasswordEncoder passwordEncoder,
             JwtService jwtService,
-            RatingProvider ratingProvider) {
+            RatingProvider ratingProvider,
+            CurrentUser currentUser) {
         this.userRepository = userRepository;
         this.inviteCodeRepository = inviteCodeRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
         this.ratingProvider = ratingProvider;
+        this.currentUser = currentUser;
     }
 
     @Transactional
@@ -100,6 +105,24 @@ public class AuthService {
         String token = jwtService.generateToken(user.getId(), user.getRole());
         RatingProvider.RatingSummary rating = ratingProvider.getRatingForUser(user.getId());
         return new AuthResponse(token, UserProfileResponse.from(user, rating));
+    }
+
+    @Transactional
+    public StatusResponse changePassword(ChangePasswordRequest request) {
+        User user = userRepository.findById(currentUser.id())
+                .orElseThrow(() -> new ApiException(ErrorCode.UNAUTHORIZED, "Authentication required"));
+
+        if (!passwordEncoder.matches(request.oldPassword(), user.getPasswordHash())) {
+            throw new ApiException(ErrorCode.UNAUTHORIZED, "Current password is incorrect");
+        }
+        if (request.newPassword().equals(request.oldPassword())) {
+            throw new ApiException(ErrorCode.VALIDATION_FAILED, "New password must be different from current password");
+        }
+
+        user.setPasswordHash(passwordEncoder.encode(request.newPassword()));
+        user.setMustChangePassword(false);
+        userRepository.save(user);
+        return StatusResponse.ok();
     }
 
     private Role parsePublicRole(String rawRole) {

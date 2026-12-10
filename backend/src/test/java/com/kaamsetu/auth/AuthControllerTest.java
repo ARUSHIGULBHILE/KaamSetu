@@ -1,5 +1,6 @@
 package com.kaamsetu.auth;
 
+import com.kaamsetu.security.CurrentUser;
 import com.kaamsetu.security.JwtService;
 import com.kaamsetu.security.RestAccessDeniedHandler;
 import com.kaamsetu.security.RestAuthenticationEntryPoint;
@@ -37,6 +38,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Import({
         AuthService.class,
         DefaultRatingProvider.class,
+        CurrentUser.class,
         SecurityConfig.class,
         JwtService.class,
         SecurityErrorWriter.class,
@@ -48,6 +50,9 @@ class AuthControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private JwtService jwtService;
 
     @MockitoBean
     private UserRepository userRepository;
@@ -230,5 +235,68 @@ class AuthControllerTest {
                                 """))
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.error.code").value("USER_BLOCKED"));
+    }
+
+    @Test
+    void changePasswordRequiresAuthAndValidatesOldAndNewPasswords() throws Exception {
+        mockMvc.perform(post("/api/auth/change-password")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"oldPassword": "tempPassword1", "newPassword": "newSecret123"}
+                                """))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.error.code").value("UNAUTHORIZED"));
+
+        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+        String originalHash = encoder.encode("tempPassword1");
+        User user = new User();
+        ReflectionTestUtils.setField(user, "id", 7L);
+        user.setName("Ramesh Patil");
+        user.setPhone("9876543210");
+        user.setPasswordHash(originalHash);
+        user.setRole(Role.WORKER);
+        user.setDistrict("Pune");
+        user.setTaluka("Baramati");
+        user.setVillage("Malegaon");
+        user.setMustChangePassword(true);
+        user.setAgeConfirmed(true);
+
+        given(userRepository.findById(7L)).willReturn(Optional.of(user));
+        given(userRepository.save(any(User.class))).willAnswer(invocation -> invocation.getArgument(0));
+        String token = jwtService.generateToken(7L, Role.WORKER);
+
+        // Wrong old password returns 401 and leaves hash unchanged.
+        mockMvc.perform(post("/api/auth/change-password")
+                        .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"oldPassword": "wrongPassword", "newPassword": "newSecret123"}
+                                """))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.error.code").value("UNAUTHORIZED"));
+        org.assertj.core.api.Assertions.assertThat(user.getPasswordHash()).isEqualTo(originalHash);
+        org.assertj.core.api.Assertions.assertThat(user.isMustChangePassword()).isTrue();
+
+        // Short new password returns 400 VALIDATION_FAILED.
+        mockMvc.perform(post("/api/auth/change-password")
+                        .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"oldPassword": "tempPassword1", "newPassword": "short"}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error.code").value("VALIDATION_FAILED"));
+
+        // Valid request updates hash and clears mustChangePassword.
+        mockMvc.perform(post("/api/auth/change-password")
+                        .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"oldPassword": "tempPassword1", "newPassword": "newSecret123"}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("OK"));
+        org.assertj.core.api.Assertions.assertThat(user.isMustChangePassword()).isFalse();
+        org.assertj.core.api.Assertions.assertThat(encoder.matches("newSecret123", user.getPasswordHash())).isTrue();
     }
 }

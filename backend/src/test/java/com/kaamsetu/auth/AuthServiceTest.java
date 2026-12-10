@@ -2,21 +2,28 @@ package com.kaamsetu.auth;
 
 import com.kaamsetu.common.ApiException;
 import com.kaamsetu.common.ErrorCode;
+import com.kaamsetu.common.StatusResponse;
+import com.kaamsetu.security.AuthPrincipal;
+import com.kaamsetu.security.CurrentUser;
 import com.kaamsetu.security.JwtService;
 import com.kaamsetu.user.DefaultRatingProvider;
 import com.kaamsetu.user.Role;
 import com.kaamsetu.user.User;
 import com.kaamsetu.user.UserRepository;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.util.ReflectionTestUtils;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -50,8 +57,14 @@ class AuthServiceTest {
                 inviteCodeRepository,
                 passwordEncoder,
                 jwtService,
-                new DefaultRatingProvider()
+                new DefaultRatingProvider(),
+                new CurrentUser()
         );
+    }
+
+    @AfterEach
+    void tearDown() {
+        SecurityContextHolder.clearContext();
     }
 
     @Test
@@ -153,6 +166,42 @@ class AuthServiceTest {
                 .isInstanceOf(ApiException.class)
                 .extracting("errorCode")
                 .isEqualTo(ErrorCode.USER_BLOCKED);
+    }
+
+    @Test
+    void changePasswordUpdatesHashClearsFlagAndRejectsWrongOrSamePassword() {
+        User user = new User();
+        ReflectionTestUtils.setField(user, "id", 5L);
+        String originalHash = passwordEncoder.encode("tempPass123");
+        user.setPasswordHash(originalHash);
+        user.setRole(Role.WORKER);
+        user.setMustChangePassword(true);
+
+        SecurityContextHolder.getContext().setAuthentication(
+                UsernamePasswordAuthenticationToken.authenticated(
+                        new AuthPrincipal(5L, Role.WORKER), null, List.of()
+                )
+        );
+        given(userRepository.findById(5L)).willReturn(Optional.of(user));
+
+        assertThatThrownBy(() -> authService.changePassword(new ChangePasswordRequest("wrongPass", "newSecret123")))
+                .isInstanceOf(ApiException.class)
+                .extracting("errorCode")
+                .isEqualTo(ErrorCode.UNAUTHORIZED);
+        assertThat(user.getPasswordHash()).isEqualTo(originalHash);
+        assertThat(user.isMustChangePassword()).isTrue();
+
+        assertThatThrownBy(() -> authService.changePassword(new ChangePasswordRequest("tempPass123", "tempPass123")))
+                .isInstanceOf(ApiException.class)
+                .extracting("errorCode")
+                .isEqualTo(ErrorCode.VALIDATION_FAILED);
+
+        given(userRepository.save(any(User.class))).willAnswer(invocation -> invocation.getArgument(0));
+        StatusResponse response = authService.changePassword(new ChangePasswordRequest("tempPass123", "newSecret123"));
+
+        assertThat(response.status()).isEqualTo("OK");
+        assertThat(user.isMustChangePassword()).isFalse();
+        assertThat(passwordEncoder.matches("newSecret123", user.getPasswordHash())).isTrue();
     }
 
     private RegisterRequest validRequest(
