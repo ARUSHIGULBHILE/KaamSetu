@@ -130,8 +130,8 @@ public class AdminService {
 
     @Transactional(readOnly = true)
     public AdminStatsResponse getStats() {
-        long workers = userRepository.countByRoleAndIsTestFalse(Role.WORKER);
-        long employers = userRepository.countByRoleAndIsTestFalse(Role.EMPLOYER);
+        long workers = userRepository.countByRoleAndIsTestFalseAndDeletedAtIsNull(Role.WORKER);
+        long employers = userRepository.countByRoleAndIsTestFalseAndDeletedAtIsNull(Role.EMPLOYER);
         StatsPort.JobAndApplicationStats jobStats = statsPort.getJobAndApplicationStats();
         return new AdminStatsResponse(
                 workers,
@@ -145,6 +145,7 @@ public class AdminService {
 
     private User loadUser(Long userId) {
         return userRepository.findById(userId)
+                .filter(user -> user.getDeletedAt() == null)
                 .orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND, "User not found"));
     }
 

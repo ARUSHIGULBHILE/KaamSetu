@@ -197,8 +197,8 @@ class AdminControllerTest {
     void stubbedJobReportAndStatsEndpointsReturnContractShapes() throws Exception {
         User admin = buildUser(1L, "9999999999", Role.ADMIN, false);
         given(userRepository.findById(1L)).willReturn(Optional.of(admin));
-        given(userRepository.countByRoleAndIsTestFalse(Role.WORKER)).willReturn(8L);
-        given(userRepository.countByRoleAndIsTestFalse(Role.EMPLOYER)).willReturn(3L);
+        given(userRepository.countByRoleAndIsTestFalseAndDeletedAtIsNull(Role.WORKER)).willReturn(8L);
+        given(userRepository.countByRoleAndIsTestFalseAndDeletedAtIsNull(Role.EMPLOYER)).willReturn(3L);
 
         String adminToken = jwtService.generateToken(1L, Role.ADMIN);
 

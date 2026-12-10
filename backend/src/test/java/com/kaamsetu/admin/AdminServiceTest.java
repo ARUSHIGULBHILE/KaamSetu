@@ -142,8 +142,8 @@ class AdminServiceTest {
 
     @Test
     void getStatsCombinesRealNonTestUserCountsWithStatsPort() {
-        when(userRepository.countByRoleAndIsTestFalse(Role.WORKER)).thenReturn(14L);
-        when(userRepository.countByRoleAndIsTestFalse(Role.EMPLOYER)).thenReturn(6L);
+        when(userRepository.countByRoleAndIsTestFalseAndDeletedAtIsNull(Role.WORKER)).thenReturn(14L);
+        when(userRepository.countByRoleAndIsTestFalseAndDeletedAtIsNull(Role.EMPLOYER)).thenReturn(6L);
 
         AdminStatsResponse stats = adminService.getStats();
 

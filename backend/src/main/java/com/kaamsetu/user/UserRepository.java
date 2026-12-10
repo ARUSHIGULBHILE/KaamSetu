@@ -17,11 +17,12 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     boolean existsByRole(Role role);
 
-    long countByRoleAndIsTestFalse(Role role);
+    long countByRoleAndIsTestFalseAndDeletedAtIsNull(Role role);
 
     @Query("""
             SELECT u FROM User u
-             WHERE (:role IS NULL OR u.role = :role)
+             WHERE u.deletedAt IS NULL
+               AND (:role IS NULL OR u.role = :role)
                AND (:blocked IS NULL OR u.isBlocked = :blocked)
                AND (:q IS NULL
                     OR LOWER(u.name) LIKE LOWER(CONCAT('%', :q, '%'))
