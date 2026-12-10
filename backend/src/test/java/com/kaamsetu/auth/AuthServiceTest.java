@@ -17,6 +17,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -166,6 +167,29 @@ class AuthServiceTest {
                 .isInstanceOf(ApiException.class)
                 .extracting("errorCode")
                 .isEqualTo(ErrorCode.USER_BLOCKED);
+
+        user.setBlocked(false);
+        user.setDeletedAt(java.time.LocalDateTime.now());
+        assertThatThrownBy(() -> authService.login(new LoginRequest("9876543210", "secret123")))
+                .isInstanceOf(ApiException.class)
+                .satisfies(ex -> {
+                    assertThat(((ApiException) ex).getErrorCode()).isEqualTo(ErrorCode.UNAUTHORIZED);
+                    assertThat(ex.getMessage()).isEqualTo("Invalid phone or password");
+                });
+    }
+
+    @Test
+    void registerTranslatesConcurrentDuplicatePhoneConstraintToPhoneTaken() {
+        RegisterRequest req = validRequest("WORKER", "9876543210", true, "v1.0", "PILOT-TEST");
+        given(userRepository.existsByPhone("9876543210")).willReturn(false);
+        given(inviteCodeRepository.tryConsume(eq("PILOT-TEST"), any())).willReturn(1);
+        given(userRepository.save(any(User.class)))
+                .willThrow(new DataIntegrityViolationException("Duplicate entry '9876543210' for key 'users.uq_users_phone'"));
+
+        assertThatThrownBy(() -> authService.register(req))
+                .isInstanceOf(ApiException.class)
+                .extracting("errorCode")
+                .isEqualTo(ErrorCode.PHONE_TAKEN);
     }
 
     @Test

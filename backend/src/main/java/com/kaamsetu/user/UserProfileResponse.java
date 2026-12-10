@@ -47,7 +47,7 @@ public record UserProfileResponse(
         );
     }
 
-    static List<String> parseSkills(String rawSkills) {
+    public static List<String> parseSkills(String rawSkills) {
         if (rawSkills == null || rawSkills.isBlank()) {
             return List.of();
         }

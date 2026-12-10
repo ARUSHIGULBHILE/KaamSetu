@@ -2,6 +2,7 @@ package com.kaamsetu.user;
 
 import com.kaamsetu.common.ApiException;
 import com.kaamsetu.common.ErrorCode;
+import com.kaamsetu.common.StatusResponse;
 import com.kaamsetu.security.AuthPrincipal;
 import com.kaamsetu.security.CurrentUser;
 import org.junit.jupiter.api.AfterEach;
@@ -12,9 +13,12 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -30,11 +34,12 @@ class UserServiceTest {
     @Mock
     private UserRepository userRepository;
 
+    private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
     private UserService userService;
 
     @BeforeEach
     void setUp() {
-        userService = new UserService(userRepository, new CurrentUser(), new DefaultRatingProvider());
+        userService = new UserService(userRepository, new CurrentUser(), new DefaultRatingProvider(), passwordEncoder);
         AuthPrincipal principal = new AuthPrincipal(1L, Role.WORKER);
         SecurityContextHolder.getContext().setAuthentication(
                 UsernamePasswordAuthenticationToken.authenticated(principal, null, List.of())
@@ -100,13 +105,53 @@ class UserServiceTest {
     }
 
     @Test
-    void publicProfileThrowsNotFoundWhenMissing() {
+    void publicProfileThrowsNotFoundWhenMissingOrDeleted() {
         given(userRepository.findById(99L)).willReturn(Optional.empty());
 
         assertThatThrownBy(() -> userService.getPublicProfile(99L))
                 .isInstanceOf(ApiException.class)
                 .extracting("errorCode")
                 .isEqualTo(ErrorCode.NOT_FOUND);
+
+        User deleted = buildWorker(2L);
+        deleted.setDeletedAt(LocalDateTime.now());
+        given(userRepository.findById(2L)).willReturn(Optional.of(deleted));
+
+        assertThatThrownBy(() -> userService.getPublicProfile(2L))
+                .isInstanceOf(ApiException.class)
+                .extracting("errorCode")
+                .isEqualTo(ErrorCode.NOT_FOUND);
+    }
+
+    @Test
+    void deleteCurrentUserAccountAnonymisesPiiAndBlocksAccount() {
+        User user = buildWorker(1L);
+        String oldHash = user.getPasswordHash();
+        user.setEmail("ramesh@example.com");
+        user.setSkills("HARVESTING");
+        user.setExpectedWage(500);
+        user.setLatitude(new BigDecimal("18.151200"));
+        user.setLongitude(new BigDecimal("74.576700"));
+        user.setAvailable(true);
+
+        given(userRepository.findById(1L)).willReturn(Optional.of(user));
+        given(userRepository.save(any(User.class))).willAnswer(invocation -> invocation.getArgument(0));
+
+        StatusResponse response = userService.deleteCurrentUserAccount();
+
+        assertThat(response.status()).isEqualTo("OK");
+        assertThat(user.getName()).isEqualTo("Deleted User");
+        assertThat(user.getPhone()).isEqualTo("del_1");
+        assertThat(user.getEmail()).isNull();
+        assertThat(user.getVillage()).isEmpty();
+        assertThat(user.getSkills()).isNull();
+        assertThat(user.getExpectedWage()).isNull();
+        assertThat(user.getLatitude()).isNull();
+        assertThat(user.getLongitude()).isNull();
+        assertThat(user.isAvailable()).isFalse();
+        assertThat(user.getPasswordHash()).isNotEqualTo(oldHash);
+        assertThat(user.getDeletedAt()).isNotNull();
+        assertThat(user.isBlocked()).isTrue();
     }
 
     private User buildWorker(Long id) {
