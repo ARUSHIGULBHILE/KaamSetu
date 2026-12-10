@@ -54,7 +54,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (!_form.currentState!.validate()) return;
     setState(() => _busy = true);
     try {
-      await context.read<AuthState>().updateProfile({
+            await context.read<AuthState>().updateProfile({
         'name': _name.text.trim(),
         'district': _district.text.trim(),
         'taluka': _taluka.text.trim(),
@@ -62,6 +62,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         'skills': _skills.toList(),
         'expectedWage': int.tryParse(_wage.text.trim()),
         'isAvailable': _available,
+        'preferredLanguage': context.read<AuthState>().user!.preferredLanguage,
       });
       if (!mounted) return;
       _toast(t.profile_saved);

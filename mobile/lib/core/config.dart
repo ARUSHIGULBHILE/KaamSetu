@@ -1,7 +1,10 @@
 class Config {
+  // Chrome on the same laptop: http://localhost:8080
+  // Android emulator:          http://10.0.2.2:8080
+  // Real phone:                http://<laptop-wifi-ip>:8080
   static const apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://192.168.1.10:8080',
+    defaultValue: 'http://localhost:8080',
   );
   static const useFake = bool.fromEnvironment('USE_FAKE', defaultValue: true);
 }

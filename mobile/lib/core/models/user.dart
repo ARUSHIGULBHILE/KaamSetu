@@ -7,6 +7,8 @@ class User {
   final double ratingAvg;
   final int ratingCount;
   final String? phone;
+  final String preferredLanguage;
+  final bool mustChangePassword;
 
   const User({
     required this.id,
@@ -21,6 +23,8 @@ class User {
     this.ratingAvg = 0,
     this.ratingCount = 0,
     this.phone,
+    this.preferredLanguage = 'mr',
+    this.mustChangePassword = false,
   });
 
   factory User.fromJson(Map<String, dynamic> j) => User(
@@ -36,5 +40,7 @@ class User {
         ratingAvg: (j['ratingAvg'] ?? 0).toDouble(),
         ratingCount: j['ratingCount'] ?? 0,
         phone: j['phone'],
+        preferredLanguage: j['preferredLanguage'] ?? 'mr',
+        mustChangePassword: j['mustChangePassword'] ?? false,
       );
 }
