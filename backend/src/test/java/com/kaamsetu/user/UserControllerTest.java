@@ -17,12 +17,15 @@ import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.Optional;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -182,6 +185,37 @@ class UserControllerTest {
                         .header("Authorization", "Bearer " + token))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error.code").value("NOT_FOUND"));
+
+        User deletedTarget = buildWorker(12L);
+        deletedTarget.setDeletedAt(LocalDateTime.now());
+        given(userRepository.findById(12L)).willReturn(Optional.of(deletedTarget));
+
+        mockMvc.perform(get("/api/users/12")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.error.code").value("NOT_FOUND"));
+    }
+
+    @Test
+    void deleteMeRequiresTokenAndAnonymisesAccount() throws Exception {
+        mockMvc.perform(delete("/api/users/me"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.error.code").value("UNAUTHORIZED"));
+
+        User worker = buildWorker(5L);
+        given(userRepository.findById(5L)).willReturn(Optional.of(worker));
+        given(userRepository.save(any(User.class))).willAnswer(invocation -> invocation.getArgument(0));
+        String token = jwtService.generateToken(5L, Role.WORKER);
+
+        mockMvc.perform(delete("/api/users/me")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("OK"));
+
+        assertThat(worker.getName()).isEqualTo("Deleted User");
+        assertThat(worker.getPhone()).isEqualTo("del_5");
+        assertThat(worker.isBlocked()).isTrue();
+        assertThat(worker.getDeletedAt()).isNotNull();
     }
 
     private User buildWorker(Long id) {
