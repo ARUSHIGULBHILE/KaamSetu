@@ -10,6 +10,8 @@ scripts/deploy/.env
 !.env.example
 *.pem
 *.log
+backups/
+*.sql.gz
 
 # Java / Maven
 **/target/
