@@ -194,7 +194,7 @@
             "description": "Update own profile.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Test Worker\",\n  \"district\": \"Pune\",\n  \"taluka\": \"Haveli\",\n  \"village\": \"Wagholi\",\n  \"skills\": [\n    \"harvesting\"\n  ],\n  \"expectedWage\": 500,\n  \"isAvailable\": true\n}",
+              "raw": "{\n  \"name\": \"Test Worker\",\n  \"district\": \"Pune\",\n  \"taluka\": \"Haveli\",\n  \"village\": \"Wagholi\",\n  \"skills\": [\n    \"HARVESTING\"\n  ],\n  \"expectedWage\": 500,\n  \"isAvailable\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -268,10 +268,10 @@
                 "jobs"
               ]
             },
-            "description": "Employer only. Owner id comes from the token, not the body. Saves the new job id into the environment variable jobId. The category value is a placeholder until the team agrees the final category list.",
+            "description": "Employer only. Owner id comes from the token, not the body. Saves the new job id into the environment variable jobId. Category must be one of the uppercase values in V1__init.sql (FARMING, SOWING, HARVESTING, IRRIGATION, WEEDING, PLOWING, PLANTING, SPRAYING, LIVESTOCK, PACKING, TRANSPORT, OTHER); the final list is agreed in the team meeting.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Harvest help needed\",\n  \"description\": \"Sugarcane harvesting, 2 days\",\n  \"category\": \"harvesting\",\n  \"wage\": 500,\n  \"wageType\": \"PER_DAY\",\n  \"district\": \"Pune\",\n  \"taluka\": \"Haveli\",\n  \"village\": \"Wagholi\",\n  \"jobDate\": \"2026-12-20\",\n  \"workersRequired\": 3\n}",
+              "raw": "{\n  \"title\": \"Harvest help needed\",\n  \"description\": \"Sugarcane harvesting, 2 days\",\n  \"category\": \"HARVESTING\",\n  \"wage\": 500,\n  \"wageType\": \"PER_DAY\",\n  \"district\": \"Pune\",\n  \"taluka\": \"Haveli\",\n  \"village\": \"Wagholi\",\n  \"jobDate\": \"2026-12-20\",\n  \"workersRequired\": 3\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -299,7 +299,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/jobs?category=harvesting&district=Pune&taluka=Haveli&dateFrom=2026-12-15&minWage=400&q=sugarcane&page=0&size=20",
+              "raw": "{{baseUrl}}/api/jobs?category=HARVESTING&district=Pune&taluka=Haveli&dateFrom=2026-12-15&minWage=400&q=sugarcane&page=0&size=20",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -310,7 +310,7 @@
               "query": [
                 {
                   "key": "category",
-                  "value": "harvesting",
+                  "value": "HARVESTING",
                   "disabled": true
                 },
                 {
@@ -415,7 +415,7 @@
             "description": "Owner only, only while OPEN.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Harvest help needed (updated)\",\n  \"description\": \"Sugarcane harvesting, 2 days\",\n  \"category\": \"harvesting\",\n  \"wage\": 550,\n  \"wageType\": \"PER_DAY\",\n  \"district\": \"Pune\",\n  \"taluka\": \"Haveli\",\n  \"village\": \"Wagholi\",\n  \"jobDate\": \"2026-12-20\",\n  \"workersRequired\": 3\n}",
+              "raw": "{\n  \"title\": \"Harvest help needed (updated)\",\n  \"description\": \"Sugarcane harvesting, 2 days\",\n  \"category\": \"HARVESTING\",\n  \"wage\": 550,\n  \"wageType\": \"PER_DAY\",\n  \"district\": \"Pune\",\n  \"taluka\": \"Haveli\",\n  \"village\": \"Wagholi\",\n  \"jobDate\": \"2026-12-20\",\n  \"workersRequired\": 3\n}",
               "options": {
                 "raw": {
                   "language": "json"
