@@ -105,6 +105,34 @@ class JobServiceTest {
     }
 
     @Test
+    void editLoweringWorkersRequiredBelowAcceptedThrowsInvalidState() {
+        Job job = existingJob(12L, 5L, JobStatus.OPEN);
+        when(jobRepository.findById(12L)).thenReturn(Optional.of(job));
+        when(currentUser.id()).thenReturn(5L);
+        when(applicationRepository.countByJobIdAndStatus(12L, ApplicationStatus.ACCEPTED)).thenReturn(3L);
+
+        JobRequest lowerRequest = new JobRequest(
+                "Sugarcane Harvesting",
+                "Need workers for 3-acre plot",
+                JobCategory.HARVESTING,
+                550,
+                WageType.PER_DAY,
+                "Pune",
+                "Baramati",
+                "Malegaon",
+                new BigDecimal("18.151200"),
+                new BigDecimal("74.576700"),
+                LocalDate.now().plusDays(5),
+                2
+        );
+
+        assertThatThrownBy(() -> jobService.update(12L, lowerRequest))
+                .isInstanceOf(ApiException.class)
+                .extracting(ex -> ((ApiException) ex).getErrorCode())
+                .isEqualTo(ErrorCode.INVALID_STATE);
+    }
+
+    @Test
     void cancelOpenSetsCancelledAndRejectsPendingApplications() {
         Job job = existingJob(12L, 5L, JobStatus.OPEN);
         when(jobRepository.findById(12L)).thenReturn(Optional.of(job));
