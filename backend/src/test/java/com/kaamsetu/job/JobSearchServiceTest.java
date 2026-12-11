@@ -66,9 +66,12 @@ class JobSearchServiceTest {
         when(userRepository.findById(5L)).thenReturn(Optional.empty());
         when(applicationRepository.countByJobIdAndStatus(any(), eq(ApplicationStatus.ACCEPTED))).thenReturn(0L);
 
-        Page<JobResponse> result = jobService.search(null, null, null, null, null, null, 0, 20);
+        PagedResponse<JobResponse> result = jobService.search(null, null, null, null, null, null, 0, 20);
 
-        assertThat(result.getContent()).hasSize(1);
+        assertThat(result.content()).hasSize(1);
+        assertThat(result.number()).isEqualTo(0);
+        assertThat(result.totalElements()).isEqualTo(1);
+        assertThat(result.totalPages()).isEqualTo(1);
         ArgumentCaptor<Pageable> pageableCaptor = ArgumentCaptor.forClass(Pageable.class);
         verify(jobRepository).findAll(any(Specification.class), pageableCaptor.capture());
         assertThat(pageableCaptor.getValue().getPageNumber()).isEqualTo(0);

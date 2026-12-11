@@ -1,7 +1,6 @@
 package com.kaamsetu.job;
 
 import jakarta.validation.Valid;
-import org.springframework.data.domain.Page;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -44,7 +43,7 @@ public class JobController {
     }
 
     @GetMapping
-    public Page<JobResponse> search(
+    public PagedResponse<JobResponse> search(
             @RequestParam(required = false) String category,
             @RequestParam(required = false) String district,
             @RequestParam(required = false) String taluka,
@@ -58,7 +57,7 @@ public class JobController {
     }
 
     @GetMapping("/mine")
-    public Page<JobResponse> getMyJobs(
+    public PagedResponse<JobResponse> getMyJobs(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
         return jobService.getMyJobs(page, size);
