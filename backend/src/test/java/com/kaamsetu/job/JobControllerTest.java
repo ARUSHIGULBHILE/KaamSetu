@@ -170,6 +170,34 @@ class JobControllerTest {
                 .andExpect(jsonPath("$.title").value("Sugarcane Harvesting"));
     }
 
+    @Test
+    void searchJobsWithoutTokenReturns401() throws Exception {
+        mockMvc.perform(get("/api/jobs"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.error.code").value("UNAUTHORIZED"));
+    }
+
+    @Test
+    void searchJobsWithEmployerTokenReturns403() throws Exception {
+        String token = tokenFor(5L, Role.EMPLOYER);
+
+        mockMvc.perform(get("/api/jobs")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.error.code").value("FORBIDDEN"));
+    }
+
+    @Test
+    void searchJobsWithInvalidCategoryReturns400ValidationFailed() throws Exception {
+        String token = tokenFor(1L, Role.WORKER);
+
+        mockMvc.perform(get("/api/jobs")
+                        .param("category", "BANANA")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error.code").value("VALIDATION_FAILED"));
+    }
+
     private String tokenFor(Long userId, Role role) {
         User user = new User();
         user.setRole(role);

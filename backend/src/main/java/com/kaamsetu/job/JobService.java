@@ -12,9 +12,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
 
 // Business logic for creating, editing, cancelling, and viewing jobs.
@@ -95,15 +97,53 @@ public class JobService {
         return toResponse(job);
     }
 
+    // Search open, non-past jobs with optional filters, newest first.
+    @Transactional(readOnly = true)
+    public Page<JobResponse> search(
+            String category,
+            String district,
+            String taluka,
+            LocalDate dateFrom,
+            Integer minWage,
+            String q,
+            int page,
+            int size) {
+        JobCategory parsedCategory = parseCategory(category);
+        Pageable pageable = pageableNewestFirst(page, size);
+        Specification<Job> spec = JobSpecifications.openJobs(parsedCategory, district, taluka, dateFrom, minWage, q);
+
+        return jobRepository.findAll(spec, pageable)
+                .map(this::toResponse);
+    }
+
     // Fetch the authenticated employer's own jobs, newest first.
     @Transactional(readOnly = true)
     public Page<JobResponse> getMyJobs(int page, int size) {
-        int safePage = Math.max(0, page);
-        int safeSize = Math.min(MAX_PAGE_SIZE, Math.max(1, size));
-        Pageable pageable = PageRequest.of(safePage, safeSize, Sort.by(Sort.Direction.DESC, "createdAt"));
+        Pageable pageable = pageableNewestFirst(page, size);
 
         return jobRepository.findByEmployerId(currentUser.id(), pageable)
                 .map(this::toResponse);
+    }
+
+    private Pageable pageableNewestFirst(int page, int size) {
+        int safePage = Math.max(0, page);
+        int safeSize = Math.min(MAX_PAGE_SIZE, Math.max(1, size));
+        return PageRequest.of(
+                safePage,
+                safeSize,
+                Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id"))
+        );
+    }
+
+    static JobCategory parseCategory(String category) {
+        if (category == null || category.isBlank()) {
+            return null;
+        }
+        try {
+            return JobCategory.valueOf(category.trim());
+        } catch (IllegalArgumentException ex) {
+            throw new ApiException(ErrorCode.VALIDATION_FAILED, "Invalid job category");
+        }
     }
 
     private Job findJobOrThrow(Long id) {
