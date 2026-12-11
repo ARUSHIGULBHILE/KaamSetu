@@ -1,9 +1,11 @@
 import 'job.dart';
+import 'user.dart';
 
 class Application {
   final int id, jobId;
   final String status;
   final Job? job;
+  final User? worker;
   final String? employerPhone;
   final DateTime appliedAt;
 
@@ -13,6 +15,7 @@ class Application {
     required this.status,
     required this.appliedAt,
     this.job,
+    this.worker,
     this.employerPhone,
   });
 
@@ -22,6 +25,7 @@ class Application {
         status: j['status'] ?? 'PENDING',
         appliedAt: DateTime.parse(j['appliedAt']),
         job: j['job'] == null ? null : Job.fromJson(j['job']),
+        worker: j['worker'] == null ? null : User.fromJson(j['worker']),
         employerPhone: j['employerPhone'] ?? j['job']?['employerPhone'],
       );
 

@@ -104,5 +104,14 @@
   "job_status_open": "Open",
   "job_status_assigned": "Assigned",
   "job_status_completed": "Completed",
-  "job_status_cancelled": "Cancelled"
+  "job_status_cancelled": "Cancelled",
+    "employer_applicants": "Applicants",
+  "applicants_none": "No applications yet",
+  "applicants_accept": "Accept",
+  "applicants_decline": "Decline",
+  "applicants_job_full": "All places are filled",
+  "employer_complete": "Mark job complete",
+  "employer_completed": "Job marked complete",
+  "employer_complete_confirm": "Mark this job as complete?",
+  "employer_complete_invalid": "Accept at least one worker first"   
 }

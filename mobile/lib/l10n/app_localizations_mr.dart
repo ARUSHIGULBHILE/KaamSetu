@@ -321,4 +321,31 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get job_status_cancelled => 'रद्द';
+
+  @override
+  String get employer_applicants => 'अर्जदार';
+
+  @override
+  String get applicants_none => 'अजून कोणताही अर्ज नाही';
+
+  @override
+  String get applicants_accept => 'स्वीकारा';
+
+  @override
+  String get applicants_decline => 'नाकारा';
+
+  @override
+  String get applicants_job_full => 'सर्व जागा भरल्या आहेत';
+
+  @override
+  String get employer_complete => 'काम पूर्ण झाले';
+
+  @override
+  String get employer_completed => 'काम पूर्ण म्हणून नोंदवले';
+
+  @override
+  String get employer_complete_confirm => 'हे काम पूर्ण झाले आहे का?';
+
+  @override
+  String get employer_complete_invalid => 'आधी किमान एका कामगाराला स्वीकारा';
 }

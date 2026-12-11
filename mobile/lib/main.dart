@@ -35,6 +35,7 @@ class KaamSetuApp extends StatelessWidget {
     final locale = context.watch<LocaleState>().locale;
     return MaterialApp.router(
       title: 'KaamSetu',
+      debugShowCheckedModeBanner: false,
       theme: buildTheme(),
       routerConfig: router,
       locale: locale,

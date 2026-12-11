@@ -718,6 +718,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancelled'**
   String get job_status_cancelled;
+
+  /// No description provided for @employer_applicants.
+  ///
+  /// In en, this message translates to:
+  /// **'Applicants'**
+  String get employer_applicants;
+
+  /// No description provided for @applicants_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No applications yet'**
+  String get applicants_none;
+
+  /// No description provided for @applicants_accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get applicants_accept;
+
+  /// No description provided for @applicants_decline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get applicants_decline;
+
+  /// No description provided for @applicants_job_full.
+  ///
+  /// In en, this message translates to:
+  /// **'All places are filled'**
+  String get applicants_job_full;
+
+  /// No description provided for @employer_complete.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark job complete'**
+  String get employer_complete;
+
+  /// No description provided for @employer_completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Job marked complete'**
+  String get employer_completed;
+
+  /// No description provided for @employer_complete_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark this job as complete?'**
+  String get employer_complete_confirm;
+
+  /// No description provided for @employer_complete_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept at least one worker first'**
+  String get employer_complete_invalid;
 }
 
 class _AppLocalizationsDelegate

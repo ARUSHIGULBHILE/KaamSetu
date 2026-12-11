@@ -321,4 +321,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get job_status_cancelled => 'Cancelled';
+
+  @override
+  String get employer_applicants => 'Applicants';
+
+  @override
+  String get applicants_none => 'No applications yet';
+
+  @override
+  String get applicants_accept => 'Accept';
+
+  @override
+  String get applicants_decline => 'Decline';
+
+  @override
+  String get applicants_job_full => 'All places are filled';
+
+  @override
+  String get employer_complete => 'Mark job complete';
+
+  @override
+  String get employer_completed => 'Job marked complete';
+
+  @override
+  String get employer_complete_confirm => 'Mark this job as complete?';
+
+  @override
+  String get employer_complete_invalid => 'Accept at least one worker first';
 }

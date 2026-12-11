@@ -104,5 +104,14 @@
   "job_status_open": "खुले",
   "job_status_assigned": "कामगार मिळाले",
   "job_status_completed": "पूर्ण",
-  "job_status_cancelled": "रद्द"
+  "job_status_cancelled": "रद्द",
+    "employer_applicants": "अर्जदार",
+  "applicants_none": "अजून कोणताही अर्ज नाही",
+  "applicants_accept": "स्वीकारा",
+  "applicants_decline": "नाकारा",
+  "applicants_job_full": "सर्व जागा भरल्या आहेत",
+  "employer_complete": "काम पूर्ण झाले",
+  "employer_completed": "काम पूर्ण म्हणून नोंदवले",
+  "employer_complete_confirm": "हे काम पूर्ण झाले आहे का?",
+  "employer_complete_invalid": "आधी किमान एका कामगाराला स्वीकारा"
 }

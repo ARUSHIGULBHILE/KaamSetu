@@ -46,7 +46,7 @@ class _JobDetailScreenState extends State<JobDetailScreen> {
         'INVALID_STATE' => t.worker_job_closed,
         'TIMEOUT' => t.common_server_waking,
         'NETWORK' => t.common_no_network,
-        _ => t.common_something_wrong,
+        _ => '${t.common_something_wrong} (${e.status ?? e.code})',
       });
     } finally {
       if (mounted) setState(() => _applying = false);

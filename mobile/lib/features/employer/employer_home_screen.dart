@@ -324,10 +324,30 @@ class _EmployerJobCard extends StatelessWidget {
               ),
               const SizedBox(width: 6),
               Text(unit, style: const TextStyle(color: Colors.black54)),
-              const Spacer(),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size(0, 44),
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                ),
+                onPressed: () async {
+                  final state = context.read<EmployerJobsState>();
+                  await context.push('/jobs/${job.id}/applicants');
+                  state.load();
+                },
+                icon: const Icon(Icons.groups_outlined, size: 18),
+                label: Text(t.employer_applicants),
+              ),
               if (canCancel)
                 OutlinedButton(
                   style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(0, 44),
                     foregroundColor: Colors.red.shade700,
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14)),
