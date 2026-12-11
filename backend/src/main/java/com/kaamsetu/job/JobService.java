@@ -8,7 +8,6 @@ import com.kaamsetu.common.ErrorCode;
 import com.kaamsetu.security.CurrentUser;
 import com.kaamsetu.user.User;
 import com.kaamsetu.user.UserRepository;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -99,7 +98,7 @@ public class JobService {
 
     // Search open, non-past jobs with optional filters, newest first.
     @Transactional(readOnly = true)
-    public Page<JobResponse> search(
+    public PagedResponse<JobResponse> search(
             String category,
             String district,
             String taluka,
@@ -112,17 +111,19 @@ public class JobService {
         Pageable pageable = pageableNewestFirst(page, size);
         Specification<Job> spec = JobSpecifications.openJobs(parsedCategory, district, taluka, dateFrom, minWage, q);
 
-        return jobRepository.findAll(spec, pageable)
-                .map(this::toResponse);
+        return PagedResponse.from(
+                jobRepository.findAll(spec, pageable).map(this::toResponse)
+        );
     }
 
     // Fetch the authenticated employer's own jobs, newest first.
     @Transactional(readOnly = true)
-    public Page<JobResponse> getMyJobs(int page, int size) {
+    public PagedResponse<JobResponse> getMyJobs(int page, int size) {
         Pageable pageable = pageableNewestFirst(page, size);
 
-        return jobRepository.findByEmployerId(currentUser.id(), pageable)
-                .map(this::toResponse);
+        return PagedResponse.from(
+                jobRepository.findByEmployerId(currentUser.id(), pageable).map(this::toResponse)
+        );
     }
 
     private Pageable pageableNewestFirst(int page, int size) {

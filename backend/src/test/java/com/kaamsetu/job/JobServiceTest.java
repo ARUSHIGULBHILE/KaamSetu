@@ -13,7 +13,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 
@@ -167,10 +166,13 @@ class JobServiceTest {
         when(userRepository.findById(5L)).thenReturn(Optional.empty());
         when(applicationRepository.countByJobIdAndStatus(any(), eq(ApplicationStatus.ACCEPTED))).thenReturn(0L);
 
-        Page<JobResponse> page = jobService.getMyJobs(0, 20);
+        PagedResponse<JobResponse> page = jobService.getMyJobs(0, 20);
 
-        assertThat(page.getContent()).hasSize(1);
-        assertThat(page.getContent().get(0).employerId()).isEqualTo(5L);
+        assertThat(page.content()).hasSize(1);
+        assertThat(page.content().get(0).employerId()).isEqualTo(5L);
+        assertThat(page.number()).isEqualTo(0);
+        assertThat(page.totalElements()).isEqualTo(1);
+        assertThat(page.totalPages()).isEqualTo(1);
         verify(jobRepository).findByEmployerId(eq(5L), any(Pageable.class));
     }
 
