@@ -5,10 +5,12 @@ import 'auth_state.dart';
 import '../features/auth/splash_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/register_screen.dart';
+import '../features/profile/profile_screen.dart';
 import '../features/worker/job_list_screen.dart';
 import '../features/worker/job_detail_screen.dart';
 import '../features/worker/my_applications_screen.dart';
-import '../features/profile/profile_screen.dart';
+import '../features/employer/employer_home_screen.dart';
+import '../features/employer/post_job_screen.dart';
 
 GoRouter buildRouter(AuthState auth) => GoRouter(
       refreshListenable: auth,
@@ -27,6 +29,8 @@ GoRouter buildRouter(AuthState auth) => GoRouter(
         GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
         GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
         GoRoute(path: '/home', builder: (_, _) => const RoleHome()),
+        GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen()),
+        GoRoute(path: '/post-job', builder: (_, _) => const PostJobScreen()),
         GoRoute(
           path: '/jobs/:id',
           builder: (_, s) =>
@@ -35,8 +39,6 @@ GoRouter buildRouter(AuthState auth) => GoRouter(
         GoRoute(
           path: '/my-applications',
           builder: (_, _) => const MyApplicationsScreen(),
-        ),
-        GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen(),
         ),
       ],
     );
@@ -51,23 +53,22 @@ class RoleHome extends StatelessWidget {
       case 'WORKER':
         return const JobListScreen();
       case 'EMPLOYER':
-        return const _Placeholder('Employer home (Gayatri)');
+        return const EmployerHomeScreen();
       case 'ADMIN':
-        return const _Placeholder('Admin home (Arushi)');
+        return const _AdminPlaceholder();
       default:
         return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
   }
 }
 
-class _Placeholder extends StatelessWidget {
-  final String title;
-  const _Placeholder(this.title);
+class _AdminPlaceholder extends StatelessWidget {
+  const _AdminPlaceholder();
 
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(
-          title: Text(title),
+          title: const Text('Admin home (Arushi)'),
           actions: [
             IconButton(
               icon: const Icon(Icons.logout),
@@ -75,6 +76,6 @@ class _Placeholder extends StatelessWidget {
             ),
           ],
         ),
-        body: Center(child: Text(title)),
+        body: const Center(child: Text('Admin home (Arushi)')),
       );
 }

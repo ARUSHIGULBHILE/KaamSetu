@@ -249,4 +249,76 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get cat_transport => 'वाहतूक';
+
+  @override
+  String get employer_home_title => 'माझी कामे';
+
+  @override
+  String get employer_post_job => 'काम जाहीर करा';
+
+  @override
+  String get employer_no_jobs => 'तुम्ही अजून कोणतेही काम जाहीर केलेले नाही';
+
+  @override
+  String get employer_step1 => 'कामाची माहिती';
+
+  @override
+  String get employer_step2 => 'तुमची जाहिरात तपासा';
+
+  @override
+  String get employer_job_title => 'कामाचे नाव';
+
+  @override
+  String get employer_description => 'वर्णन';
+
+  @override
+  String get employer_category => 'प्रकार';
+
+  @override
+  String get employer_wage => 'मजुरी (₹)';
+
+  @override
+  String get employer_workers => 'किती कामगार हवेत';
+
+  @override
+  String get employer_date => 'कामाची तारीख';
+
+  @override
+  String get employer_review => 'जाहिरात तपासा';
+
+  @override
+  String get employer_edit => 'माहिती बदला';
+
+  @override
+  String get employer_publish => 'काम प्रसिद्ध करा';
+
+  @override
+  String get employer_published => 'काम प्रसिद्ध झाले';
+
+  @override
+  String get employer_cancel_job => 'काम रद्द करा';
+
+  @override
+  String get employer_cancelled => 'काम रद्द केले';
+
+  @override
+  String get employer_cancel_confirm => 'हे काम रद्द करायचे आहे का?';
+
+  @override
+  String get common_yes => 'होय';
+
+  @override
+  String get common_no => 'नाही';
+
+  @override
+  String get job_status_open => 'खुले';
+
+  @override
+  String get job_status_assigned => 'कामगार मिळाले';
+
+  @override
+  String get job_status_completed => 'पूर्ण';
+
+  @override
+  String get job_status_cancelled => 'रद्द';
 }

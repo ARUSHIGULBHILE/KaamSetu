@@ -2,6 +2,8 @@ import '../models/job.dart';
 import '../repositories/job_repository.dart';
 
 class FakeJobRepository implements JobRepository {
+  static int _nextId = 100;
+
   static final _fixtures = <Map<String, dynamic>>[
     {
       'id': 1,
@@ -43,7 +45,7 @@ class FakeJobRepository implements JobRepository {
       'employerName': 'Anil Shinde',
       'title': 'Tractor driver needed',
       'description': 'Ploughing for 3 days.',
-      'category': 'tractor_machinery',
+      'category': 'PLOWING',
       'wage': 700,
       'wageType': 'PER_DAY',
       'district': 'Satara',
@@ -57,6 +59,11 @@ class FakeJobRepository implements JobRepository {
   ];
 
   Future<void> _delay() => Future.delayed(const Duration(milliseconds: 700));
+
+  void _setStatus(int id, String status) {
+    final i = _fixtures.indexWhere((j) => j['id'] == id);
+    if (i >= 0) _fixtures[i]['status'] = status;
+  }
 
   @override
   Future<List<Job>> listJobs({
@@ -73,6 +80,7 @@ class FakeJobRepository implements JobRepository {
         part == null || value.toLowerCase().contains(part.toLowerCase());
     return _fixtures
         .map(Job.fromJson)
+        .where((j) => j.status == 'OPEN')
         .where((j) => category == null || j.category == category)
         .where((j) => has(j.district, district))
         .where((j) => has(j.taluka, taluka))
@@ -89,14 +97,38 @@ class FakeJobRepository implements JobRepository {
   }
 
   @override
-  Future<List<Job>> myJobs() async => listJobs();
+  Future<List<Job>> myJobs() async {
+    await _delay();
+    return _fixtures
+        .where((j) => j['employerId'] == 10)
+        .map(Job.fromJson)
+        .toList();
+  }
 
   @override
-  Future<Job> createJob(Map<String, dynamic> body) async => getJob(1);
+  Future<Job> createJob(Map<String, dynamic> body) async {
+    await _delay();
+    final job = <String, dynamic>{
+      ...body,
+      'id': _nextId++,
+      'employerId': 10,
+      'employerName': 'Ramesh Patil',
+      'acceptedCount': 0,
+      'status': 'OPEN',
+    };
+    _fixtures.insert(0, job);
+    return Job.fromJson(job);
+  }
 
   @override
-  Future<void> cancelJob(int id) async => _delay();
+  Future<void> cancelJob(int id) async {
+    await _delay();
+    _setStatus(id, 'CANCELLED');
+  }
 
   @override
-  Future<void> completeJob(int id) async => _delay();
+  Future<void> completeJob(int id) async {
+    await _delay();
+    _setStatus(id, 'COMPLETED');
+  }
 }

@@ -249,4 +249,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cat_transport => 'Transport';
+
+  @override
+  String get employer_home_title => 'My jobs';
+
+  @override
+  String get employer_post_job => 'Post a job';
+
+  @override
+  String get employer_no_jobs => 'You have not posted any jobs yet';
+
+  @override
+  String get employer_step1 => 'Job information';
+
+  @override
+  String get employer_step2 => 'Check your job post';
+
+  @override
+  String get employer_job_title => 'Job title';
+
+  @override
+  String get employer_description => 'Description';
+
+  @override
+  String get employer_category => 'Category';
+
+  @override
+  String get employer_wage => 'Wage (₹)';
+
+  @override
+  String get employer_workers => 'Workers needed';
+
+  @override
+  String get employer_date => 'Work date';
+
+  @override
+  String get employer_review => 'Review job post';
+
+  @override
+  String get employer_edit => 'Edit details';
+
+  @override
+  String get employer_publish => 'Publish job';
+
+  @override
+  String get employer_published => 'Job published';
+
+  @override
+  String get employer_cancel_job => 'Cancel job';
+
+  @override
+  String get employer_cancelled => 'Job cancelled';
+
+  @override
+  String get employer_cancel_confirm => 'Do you want to cancel this job?';
+
+  @override
+  String get common_yes => 'Yes';
+
+  @override
+  String get common_no => 'No';
+
+  @override
+  String get job_status_open => 'Open';
+
+  @override
+  String get job_status_assigned => 'Assigned';
+
+  @override
+  String get job_status_completed => 'Completed';
+
+  @override
+  String get job_status_cancelled => 'Cancelled';
 }

@@ -3,7 +3,7 @@ import '../models/user.dart';
 import '../repositories/auth_repository.dart';
 
 class FakeAuthRepository implements AuthRepository {
-  static const _demo = User(
+  static const _worker = User(
     id: 1,
     name: 'Demo Worker',
     role: 'WORKER',
@@ -11,18 +11,28 @@ class FakeAuthRepository implements AuthRepository {
     taluka: 'Miraj',
     village: 'Bedag',
     phone: '9000000001',
-    skills: ['harvesting', 'farm_labour'],
+    skills: ['HARVESTING', 'FARMING'],
     expectedWage: 400,
     ratingAvg: 4.5,
     ratingCount: 12,
   );
 
-  static User _user = _demo;
+  static const _employer = User(
+    id: 10,
+    name: 'Ramesh Patil',
+    role: 'EMPLOYER',
+    district: 'Sangli',
+    taluka: 'Tasgaon',
+    village: 'Savalaj',
+    phone: '9800000001',
+  );
+
+  static User _user = _worker;
 
   @override
   Future<AuthResult> login(String phone, String password) async {
     await Future.delayed(const Duration(milliseconds: 600));
-    _user = _demo;
+    _user = phone == '9800000001' ? _employer : _worker;
     return AuthResult('fake-token', _user);
   }
 

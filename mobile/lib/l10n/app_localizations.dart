@@ -574,6 +574,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transport'**
   String get cat_transport;
+
+  /// No description provided for @employer_home_title.
+  ///
+  /// In en, this message translates to:
+  /// **'My jobs'**
+  String get employer_home_title;
+
+  /// No description provided for @employer_post_job.
+  ///
+  /// In en, this message translates to:
+  /// **'Post a job'**
+  String get employer_post_job;
+
+  /// No description provided for @employer_no_jobs.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not posted any jobs yet'**
+  String get employer_no_jobs;
+
+  /// No description provided for @employer_step1.
+  ///
+  /// In en, this message translates to:
+  /// **'Job information'**
+  String get employer_step1;
+
+  /// No description provided for @employer_step2.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your job post'**
+  String get employer_step2;
+
+  /// No description provided for @employer_job_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Job title'**
+  String get employer_job_title;
+
+  /// No description provided for @employer_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get employer_description;
+
+  /// No description provided for @employer_category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get employer_category;
+
+  /// No description provided for @employer_wage.
+  ///
+  /// In en, this message translates to:
+  /// **'Wage (₹)'**
+  String get employer_wage;
+
+  /// No description provided for @employer_workers.
+  ///
+  /// In en, this message translates to:
+  /// **'Workers needed'**
+  String get employer_workers;
+
+  /// No description provided for @employer_date.
+  ///
+  /// In en, this message translates to:
+  /// **'Work date'**
+  String get employer_date;
+
+  /// No description provided for @employer_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Review job post'**
+  String get employer_review;
+
+  /// No description provided for @employer_edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit details'**
+  String get employer_edit;
+
+  /// No description provided for @employer_publish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish job'**
+  String get employer_publish;
+
+  /// No description provided for @employer_published.
+  ///
+  /// In en, this message translates to:
+  /// **'Job published'**
+  String get employer_published;
+
+  /// No description provided for @employer_cancel_job.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel job'**
+  String get employer_cancel_job;
+
+  /// No description provided for @employer_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Job cancelled'**
+  String get employer_cancelled;
+
+  /// No description provided for @employer_cancel_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to cancel this job?'**
+  String get employer_cancel_confirm;
+
+  /// No description provided for @common_yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get common_yes;
+
+  /// No description provided for @common_no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get common_no;
+
+  /// No description provided for @job_status_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get job_status_open;
+
+  /// No description provided for @job_status_assigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned'**
+  String get job_status_assigned;
+
+  /// No description provided for @job_status_completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get job_status_completed;
+
+  /// No description provided for @job_status_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get job_status_cancelled;
 }
 
 class _AppLocalizationsDelegate
