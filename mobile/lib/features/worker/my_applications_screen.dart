@@ -7,6 +7,7 @@ import '../../core/di.dart';
 import '../../core/models/application.dart';
 import '../../core/theme.dart';
 import '../../shared/categories.dart';
+import '../../shared/rating_sheet.dart';
 import '../../shared/state_views.dart';
 
 class MyApplicationsScreen extends StatefulWidget {
@@ -18,6 +19,7 @@ class MyApplicationsScreen extends StatefulWidget {
 
 class _MyApplicationsScreenState extends State<MyApplicationsScreen> {
   late Future<List<Application>> _future;
+  final Set<int> _rated = {};
 
   @override
   void initState() {
@@ -117,6 +119,10 @@ class _MyApplicationsScreenState extends State<MyApplicationsScreen> {
     final sc = _statusColor(a.status);
     final d = a.appliedAt;
     final canWithdraw = a.status == 'PENDING' || a.status == 'ACCEPTED';
+    final canRate = a.status == 'ACCEPTED' &&
+        job != null &&
+        job.status == 'COMPLETED' &&
+        !_rated.contains(a.id);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
@@ -226,6 +232,29 @@ class _MyApplicationsScreenState extends State<MyApplicationsScreen> {
                     child: Text(t.worker_withdraw),
                   ),
               ],
+            ),
+          ],
+          if (canRate) ...[
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(46),
+                foregroundColor: KColors.green,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14)),
+              ),
+              onPressed: () async {
+                final ok = await showRatingSheet(
+                  context,
+                  jobId: a.jobId,
+                  reviewedUserId: job.employerId,
+                  name: job.employerName,
+                  title: t.review_rate_employer,
+                );
+                if (ok && mounted) setState(() => _rated.add(a.id));
+              },
+              icon: const Icon(Icons.star_outline),
+              label: Text(t.review_rate_employer),
             ),
           ],
         ],

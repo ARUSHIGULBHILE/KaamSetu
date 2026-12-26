@@ -348,4 +348,138 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get employer_complete_invalid => 'आधी किमान एका कामगाराला स्वीकारा';
+
+  @override
+  String get account_settings => 'खाते';
+
+  @override
+  String get account_change_password => 'पासवर्ड बदला';
+
+  @override
+  String get account_old_password => 'सध्याचा पासवर्ड';
+
+  @override
+  String get account_new_password => 'नवीन पासवर्ड';
+
+  @override
+  String get account_confirm_password => 'नवीन पासवर्ड पुन्हा टाका';
+
+  @override
+  String get account_password_short => 'किमान ६ अक्षरे वापरा';
+
+  @override
+  String get account_password_mismatch => 'पासवर्ड जुळत नाहीत';
+
+  @override
+  String get account_password_changed => 'पासवर्ड बदलला';
+
+  @override
+  String get account_wrong_old => 'सध्याचा पासवर्ड चुकीचा आहे';
+
+  @override
+  String get account_delete => 'माझे खाते हटवा';
+
+  @override
+  String get account_delete_confirm =>
+      'तुमचे खाते काढून टाकले जाईल आणि तुम्ही बाहेर पडाल. हे परत करता येणार नाही.';
+
+  @override
+  String get account_deleted => 'खाते हटवले';
+
+  @override
+  String get account_must_change => 'पुढे जाण्यासाठी नवीन पासवर्ड ठेवा';
+
+  @override
+  String get help_title => 'मदत';
+
+  @override
+  String get help_call_support => 'मदत केंद्रास फोन करा';
+
+  @override
+  String get help_faq_apply_q => 'कामासाठी अर्ज कसा करावा?';
+
+  @override
+  String get help_faq_apply_a =>
+      'काम उघडा आणि अर्ज करा दाबा. मालक स्वीकारतील किंवा नाकारतील.';
+
+  @override
+  String get help_faq_phone_q => 'फोन नंबर कधी दिसतो?';
+
+  @override
+  String get help_faq_phone_a =>
+      'मालकाने तुमचा अर्ज स्वीकारल्यानंतरच. यामुळे सर्वांची गोपनीयता राखली जाते.';
+
+  @override
+  String get help_faq_pay_q => 'पैसे कसे दिले जातात?';
+
+  @override
+  String get help_faq_pay_a =>
+      'मजुरी तुम्ही आणि मालक थेट आपापसात ठरवता, अॅपच्या बाहेर.';
+
+  @override
+  String get help_faq_report_q => 'अडचण कशी कळवावी?';
+
+  @override
+  String get help_faq_report_a =>
+      'खालील मदत क्रमांकावर फोन करून काय झाले ते सांगा.';
+
+  @override
+  String get common_cancel => 'रद्द करा';
+
+  @override
+  String get review_rate_employer => 'मालकाला रेटिंग द्या';
+
+  @override
+  String get review_rate_worker => 'कामगाराला रेटिंग द्या';
+
+  @override
+  String get review_comment => 'अभिप्राय (ऐच्छिक)';
+
+  @override
+  String get review_submit => 'रेटिंग पाठवा';
+
+  @override
+  String get review_thanks => 'तुमच्या रेटिंगबद्दल धन्यवाद';
+
+  @override
+  String get review_pick_stars => 'कृपया १ ते ५ तारे निवडा';
+
+  @override
+  String get review_not_allowed => 'काम पूर्ण झाल्यानंतरच रेटिंग देता येते';
+
+  @override
+  String get rating_1 => 'खराब';
+
+  @override
+  String get rating_2 => 'बरे';
+
+  @override
+  String get rating_3 => 'चांगले';
+
+  @override
+  String get rating_4 => 'खूप चांगले';
+
+  @override
+  String get rating_5 => 'उत्कृष्ट';
+
+  @override
+  String get report_job => 'हे काम कळवा';
+
+  @override
+  String get report_user => 'या व्यक्तीला कळवा';
+
+  @override
+  String get report_title => 'अडचण कळवा';
+
+  @override
+  String get report_reason => 'काय चुकले?';
+
+  @override
+  String get report_submit => 'अहवाल पाठवा';
+
+  @override
+  String get report_sent => 'अहवाल पाठवला. धन्यवाद.';
+
+  @override
+  String get report_reason_short => 'कृपया थोडक्यात लिहा';
 }

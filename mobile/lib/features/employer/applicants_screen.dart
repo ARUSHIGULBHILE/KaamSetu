@@ -1,3 +1,5 @@
+import '../../shared/rating_sheet.dart';
+import '../../shared/report_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -28,6 +30,7 @@ class _ApplicantsScreenState extends State<ApplicantsScreen> {
   late Future<_Data> _future;
   int? _busyId;
   bool _completing = false;
+  final Set<int> _rated = {};
 
   @override
   void initState() {
@@ -422,6 +425,46 @@ class _ApplicantsScreenState extends State<ApplicantsScreen> {
               onPressed: () => _call(phone),
               icon: const Icon(Icons.call),
               label: Text('${t.worker_call}  $phone'),
+            ),
+          ],
+                    if (w != null) ...[
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                if (a.status == 'ACCEPTED' &&
+                    a.job?.status == 'COMPLETED' &&
+                    !_rated.contains(a.id)) ...[
+                  Expanded(
+                    child: ElevatedButton.icon(
+                      style: ElevatedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(46),
+                      ),
+                      onPressed: () async {
+                        final ok = await showRatingSheet(
+                          context,
+                          jobId: a.jobId,
+                          reviewedUserId: w.id,
+                          name: w.name,
+                          title: t.review_rate_worker,
+                        );
+                        if (ok && mounted) setState(() => _rated.add(a.id));
+                      },
+                      icon: const Icon(Icons.star_outline),
+                      label: Text(t.review_rate_worker),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                ],
+                TextButton.icon(
+                  onPressed: () => showReportDialog(
+                    context,
+                    targetType: 'USER',
+                    targetId: w.id,
+                  ),
+                  icon: const Icon(Icons.flag_outlined, size: 18),
+                  label: Text(t.report_user),
+                ),
+              ],
             ),
           ],
         ],

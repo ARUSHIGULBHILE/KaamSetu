@@ -1,3 +1,4 @@
+import '../../shared/report_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -109,9 +110,25 @@ class _JobDetailScreenState extends State<JobDetailScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                IconButton(
-                  icon: const Icon(Icons.arrow_back, color: Colors.white),
-                  onPressed: () => context.pop(),
+                Row(
+                  children: [
+                    IconButton(
+                      icon:
+                          const Icon(Icons.arrow_back, color: Colors.white),
+                      onPressed: () => context.pop(),
+                    ),
+                    const Spacer(),
+                    IconButton(
+                      tooltip: t.report_job,
+                      icon: const Icon(Icons.flag_outlined,
+                          color: Colors.white),
+                      onPressed: () => showReportDialog(
+                        context,
+                        targetType: 'JOB',
+                        targetId: job.id,
+                      ),
+                    ),
+                  ],
                 ),
                 Padding(
                   padding: const EdgeInsets.only(left: 8),

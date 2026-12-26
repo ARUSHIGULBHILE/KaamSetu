@@ -5,12 +5,15 @@ import 'auth_state.dart';
 import '../features/auth/splash_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/register_screen.dart';
+import '../features/auth/change_password_screen.dart';
+import '../features/help/help_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/worker/job_list_screen.dart';
 import '../features/worker/job_detail_screen.dart';
 import '../features/worker/my_applications_screen.dart';
 import '../features/employer/employer_home_screen.dart';
 import '../features/employer/post_job_screen.dart';
+import '../features/employer/applicants_screen.dart';
 
 GoRouter buildRouter(AuthState auth) => GoRouter(
       refreshListenable: auth,
@@ -21,6 +24,10 @@ GoRouter buildRouter(AuthState auth) => GoRouter(
         if (auth.loading) return null;
         final onAuthPage = loc == '/login' || loc == '/register';
         if (!auth.isLoggedIn) return onAuthPage ? null : '/login';
+        if (auth.user?.mustChangePassword == true &&
+            loc != '/change-password') {
+          return '/change-password';
+        }
         if (onAuthPage) return '/home';
         return null;
       },
@@ -28,9 +35,19 @@ GoRouter buildRouter(AuthState auth) => GoRouter(
         GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
         GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
         GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
+        GoRoute(
+          path: '/change-password',
+          builder: (_, _) => const ChangePasswordScreen(),
+        ),
+        GoRoute(path: '/help', builder: (_, _) => const HelpScreen()),
         GoRoute(path: '/home', builder: (_, _) => const RoleHome()),
         GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen()),
         GoRoute(path: '/post-job', builder: (_, _) => const PostJobScreen()),
+        GoRoute(
+          path: '/jobs/:id/applicants',
+          builder: (_, s) =>
+              ApplicantsScreen(jobId: int.parse(s.pathParameters['id']!)),
+        ),
         GoRoute(
           path: '/jobs/:id',
           builder: (_, s) =>

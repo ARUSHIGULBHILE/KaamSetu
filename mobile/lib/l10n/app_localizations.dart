@@ -772,6 +772,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Accept at least one worker first'**
   String get employer_complete_invalid;
+
+  /// No description provided for @account_settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account_settings;
+
+  /// No description provided for @account_change_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get account_change_password;
+
+  /// No description provided for @account_old_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get account_old_password;
+
+  /// No description provided for @account_new_password.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get account_new_password;
+
+  /// No description provided for @account_confirm_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get account_confirm_password;
+
+  /// No description provided for @account_password_short.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 6 characters'**
+  String get account_password_short;
+
+  /// No description provided for @account_password_mismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get account_password_mismatch;
+
+  /// No description provided for @account_password_changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed'**
+  String get account_password_changed;
+
+  /// No description provided for @account_wrong_old.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password is wrong'**
+  String get account_wrong_old;
+
+  /// No description provided for @account_delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get account_delete;
+
+  /// No description provided for @account_delete_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This will remove your account and sign you out. This cannot be undone.'**
+  String get account_delete_confirm;
+
+  /// No description provided for @account_deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deleted'**
+  String get account_deleted;
+
+  /// No description provided for @account_must_change.
+  ///
+  /// In en, this message translates to:
+  /// **'Please set a new password to continue'**
+  String get account_must_change;
+
+  /// No description provided for @help_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get help_title;
+
+  /// No description provided for @help_call_support.
+  ///
+  /// In en, this message translates to:
+  /// **'Call support'**
+  String get help_call_support;
+
+  /// No description provided for @help_faq_apply_q.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I apply for a job?'**
+  String get help_faq_apply_q;
+
+  /// No description provided for @help_faq_apply_a.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a job and tap Apply. The employer will accept or decline.'**
+  String get help_faq_apply_a;
+
+  /// No description provided for @help_faq_phone_q.
+  ///
+  /// In en, this message translates to:
+  /// **'When do I see the phone number?'**
+  String get help_faq_phone_q;
+
+  /// No description provided for @help_faq_phone_a.
+  ///
+  /// In en, this message translates to:
+  /// **'Only after the employer accepts your application. This protects everyone\'s privacy.'**
+  String get help_faq_phone_a;
+
+  /// No description provided for @help_faq_pay_q.
+  ///
+  /// In en, this message translates to:
+  /// **'How is payment done?'**
+  String get help_faq_pay_q;
+
+  /// No description provided for @help_faq_pay_a.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment is settled directly between you and the employer, outside the app.'**
+  String get help_faq_pay_a;
+
+  /// No description provided for @help_faq_report_q.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I report a problem?'**
+  String get help_faq_report_q;
+
+  /// No description provided for @help_faq_report_a.
+  ///
+  /// In en, this message translates to:
+  /// **'Call our support number below and tell us what happened.'**
+  String get help_faq_report_a;
+
+  /// No description provided for @common_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get common_cancel;
+
+  /// No description provided for @review_rate_employer.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate employer'**
+  String get review_rate_employer;
+
+  /// No description provided for @review_rate_worker.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate worker'**
+  String get review_rate_worker;
+
+  /// No description provided for @review_comment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment (optional)'**
+  String get review_comment;
+
+  /// No description provided for @review_submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit rating'**
+  String get review_submit;
+
+  /// No description provided for @review_thanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your rating'**
+  String get review_thanks;
+
+  /// No description provided for @review_pick_stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose 1 to 5 stars'**
+  String get review_pick_stars;
+
+  /// No description provided for @review_not_allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You can rate only after the job is completed'**
+  String get review_not_allowed;
+
+  /// No description provided for @rating_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get rating_1;
+
+  /// No description provided for @rating_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get rating_2;
+
+  /// No description provided for @rating_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get rating_3;
+
+  /// No description provided for @rating_4.
+  ///
+  /// In en, this message translates to:
+  /// **'Very good'**
+  String get rating_4;
+
+  /// No description provided for @rating_5.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get rating_5;
+
+  /// No description provided for @report_job.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this job'**
+  String get report_job;
+
+  /// No description provided for @report_user.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this person'**
+  String get report_user;
+
+  /// No description provided for @report_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get report_title;
+
+  /// No description provided for @report_reason.
+  ///
+  /// In en, this message translates to:
+  /// **'What went wrong?'**
+  String get report_reason;
+
+  /// No description provided for @report_submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get report_submit;
+
+  /// No description provided for @report_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent. Thank you.'**
+  String get report_sent;
+
+  /// No description provided for @report_reason_short.
+  ///
+  /// In en, this message translates to:
+  /// **'Please write a few words'**
+  String get report_reason_short;
 }
 
 class _AppLocalizationsDelegate

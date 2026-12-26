@@ -348,4 +348,139 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get employer_complete_invalid => 'Accept at least one worker first';
+
+  @override
+  String get account_settings => 'Account';
+
+  @override
+  String get account_change_password => 'Change password';
+
+  @override
+  String get account_old_password => 'Current password';
+
+  @override
+  String get account_new_password => 'New password';
+
+  @override
+  String get account_confirm_password => 'Confirm new password';
+
+  @override
+  String get account_password_short => 'Use at least 6 characters';
+
+  @override
+  String get account_password_mismatch => 'Passwords do not match';
+
+  @override
+  String get account_password_changed => 'Password changed';
+
+  @override
+  String get account_wrong_old => 'Current password is wrong';
+
+  @override
+  String get account_delete => 'Delete my account';
+
+  @override
+  String get account_delete_confirm =>
+      'This will remove your account and sign you out. This cannot be undone.';
+
+  @override
+  String get account_deleted => 'Account deleted';
+
+  @override
+  String get account_must_change => 'Please set a new password to continue';
+
+  @override
+  String get help_title => 'Help';
+
+  @override
+  String get help_call_support => 'Call support';
+
+  @override
+  String get help_faq_apply_q => 'How do I apply for a job?';
+
+  @override
+  String get help_faq_apply_a =>
+      'Open a job and tap Apply. The employer will accept or decline.';
+
+  @override
+  String get help_faq_phone_q => 'When do I see the phone number?';
+
+  @override
+  String get help_faq_phone_a =>
+      'Only after the employer accepts your application. This protects everyone\'s privacy.';
+
+  @override
+  String get help_faq_pay_q => 'How is payment done?';
+
+  @override
+  String get help_faq_pay_a =>
+      'Payment is settled directly between you and the employer, outside the app.';
+
+  @override
+  String get help_faq_report_q => 'How do I report a problem?';
+
+  @override
+  String get help_faq_report_a =>
+      'Call our support number below and tell us what happened.';
+
+  @override
+  String get common_cancel => 'Cancel';
+
+  @override
+  String get review_rate_employer => 'Rate employer';
+
+  @override
+  String get review_rate_worker => 'Rate worker';
+
+  @override
+  String get review_comment => 'Comment (optional)';
+
+  @override
+  String get review_submit => 'Submit rating';
+
+  @override
+  String get review_thanks => 'Thank you for your rating';
+
+  @override
+  String get review_pick_stars => 'Please choose 1 to 5 stars';
+
+  @override
+  String get review_not_allowed =>
+      'You can rate only after the job is completed';
+
+  @override
+  String get rating_1 => 'Poor';
+
+  @override
+  String get rating_2 => 'Fair';
+
+  @override
+  String get rating_3 => 'Good';
+
+  @override
+  String get rating_4 => 'Very good';
+
+  @override
+  String get rating_5 => 'Excellent';
+
+  @override
+  String get report_job => 'Report this job';
+
+  @override
+  String get report_user => 'Report this person';
+
+  @override
+  String get report_title => 'Report a problem';
+
+  @override
+  String get report_reason => 'What went wrong?';
+
+  @override
+  String get report_submit => 'Send report';
+
+  @override
+  String get report_sent => 'Report sent. Thank you.';
+
+  @override
+  String get report_reason_short => 'Please write a few words';
 }

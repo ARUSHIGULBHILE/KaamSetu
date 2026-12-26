@@ -29,4 +29,14 @@ class HttpAuthRepository implements AuthRepository {
   @override
   Future<User> updateProfile(Map<String, dynamic> body) async =>
       User.fromJson(await api.put('/api/users/me', body));
+
+  @override
+  Future<void> changePassword(String oldPassword, String newPassword) async =>
+      api.post('/api/auth/change-password', {
+        'oldPassword': oldPassword,
+        'newPassword': newPassword,
+      });
+
+  @override
+  Future<void> deleteAccount() async => api.delete('/api/users/me');
 }

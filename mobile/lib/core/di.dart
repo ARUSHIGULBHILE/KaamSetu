@@ -4,12 +4,15 @@ import 'token_storage.dart';
 import 'fake/fake_auth_repository.dart';
 import 'fake/fake_job_repository.dart';
 import 'fake/fake_application_repository.dart';
+import 'fake/fake_feedback_repository.dart';
 import 'http/http_auth_repository.dart';
 import 'http/http_job_repository.dart';
 import 'http/http_application_repository.dart';
+import 'http/http_feedback_repository.dart';
 import 'repositories/auth_repository.dart';
 import 'repositories/job_repository.dart';
 import 'repositories/application_repository.dart';
+import 'repositories/feedback_repository.dart';
 
 class Deps {
   final TokenStorage tokens = TokenStorage();
@@ -22,4 +25,8 @@ class Deps {
   late final ApplicationRepository applications = Config.useFake
       ? FakeApplicationRepository()
       : HttpApplicationRepository(api);
+  late final ReviewRepository reviews =
+      Config.useFake ? FakeReviewRepository() : HttpReviewRepository(api);
+  late final ReportRepository reports =
+      Config.useFake ? FakeReportRepository() : HttpReportRepository(api);
 }

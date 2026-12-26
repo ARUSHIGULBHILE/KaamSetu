@@ -11,4 +11,6 @@ abstract class AuthRepository {
   Future<AuthResult> register(Map<String, dynamic> body);
   Future<User> me();
   Future<User> updateProfile(Map<String, dynamic> body);
+  Future<void> changePassword(String oldPassword, String newPassword);
+  Future<void> deleteAccount();
 }

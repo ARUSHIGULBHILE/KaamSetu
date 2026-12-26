@@ -7,4 +7,10 @@ class Config {
     defaultValue: 'http://localhost:8080',
   );
   static const useFake = bool.fromEnvironment('USE_FAKE', defaultValue: true);
+
+  // Replace with the real support number the team agrees on.
+  static const supportPhone = String.fromEnvironment(
+    'SUPPORT_PHONE',
+    defaultValue: '9000000000',
+  );
 }

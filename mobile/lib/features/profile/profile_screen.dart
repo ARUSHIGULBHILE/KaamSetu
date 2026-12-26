@@ -6,6 +6,7 @@ import '../../core/api_error.dart';
 import '../../core/auth_state.dart';
 import '../../core/theme.dart';
 import '../../shared/categories.dart';
+import 'account_actions.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -245,6 +246,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     )
                   : Text(t.profile_save),
             ),
+            const SizedBox(height: 16),
+            const AccountActions(),
             const SizedBox(height: 24),
           ],
         ),
