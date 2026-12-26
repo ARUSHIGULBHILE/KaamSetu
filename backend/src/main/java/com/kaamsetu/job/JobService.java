@@ -60,6 +60,10 @@ public class JobService {
         if (job.getStatus() != JobStatus.OPEN) {
             throw new ApiException(ErrorCode.INVALID_STATE, "Only OPEN jobs can be edited");
         }
+        long acceptedCount = applicationRepository.countByJobIdAndStatus(id, ApplicationStatus.ACCEPTED);
+        if (request.workersRequired() < acceptedCount) {
+            throw new ApiException(ErrorCode.INVALID_STATE, "workersRequired cannot be less than accepted applications");
+        }
 
         applyFields(job, request);
         Job saved = jobRepository.save(job);
