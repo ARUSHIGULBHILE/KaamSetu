@@ -8,19 +8,21 @@ import 'core/locale_state.dart';
 import 'core/router.dart';
 import 'core/theme.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final deps = Deps();
   final auth = AuthState(deps.auth, deps.tokens);
   deps.api.onUnauthorized = () => auth.logout();
   auth.restore();
+  final localeState = LocaleState();
+  await localeState.load();
   final router = buildRouter(auth);
 
   runApp(MultiProvider(
     providers: [
       Provider<Deps>.value(value: deps),
       ChangeNotifierProvider<AuthState>.value(value: auth),
-      ChangeNotifierProvider(create: (_) => LocaleState()),
+      ChangeNotifierProvider<LocaleState>.value(value: localeState),
     ],
     child: KaamSetuApp(router: router),
   ));

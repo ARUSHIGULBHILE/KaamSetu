@@ -483,4 +483,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get report_reason_short => 'Please write a few words';
+
+  @override
+  String get consent_title => 'Before you start';
+
+  @override
+  String get consent_intro => 'Please read how KaamSetu uses your information.';
+
+  @override
+  String get consent_point_1 =>
+      'We keep your name, phone number, village and skills so we can match you with work.';
+
+  @override
+  String get consent_point_2 =>
+      'Your phone number is shown to the other person only after an application is accepted.';
+
+  @override
+  String get consent_point_3 =>
+      'Payment is settled directly between worker and employer, outside the app.';
+
+  @override
+  String get consent_point_4 =>
+      'You can delete your account at any time from your profile.';
+
+  @override
+  String get consent_continue => 'Continue';
 }

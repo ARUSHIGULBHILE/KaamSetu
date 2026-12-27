@@ -7,7 +7,8 @@ import '../../core/locale_state.dart';
 import '../../core/theme.dart';
 
 class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({super.key});
+  final bool consentAccepted;
+  const RegisterScreen({super.key, this.consentAccepted = false});
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
@@ -24,8 +25,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _invite = TextEditingController();
 
   String _role = 'WORKER';
-  bool _consent = false;
-  bool _age = false;
+  late bool _consent = widget.consentAccepted;
+  late bool _age = widget.consentAccepted;
   bool _busy = false;
   String? _error;
 
@@ -78,7 +79,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         'taluka': _taluka.text.trim(),
         'village': _village.text.trim(),
         'inviteCode': _invite.text.trim(),
-        'consentVersion': '1',
+                'consentVersion': 'v1.0',
         'ageConfirmed': true,
       });
     } on ApiError catch (e) {

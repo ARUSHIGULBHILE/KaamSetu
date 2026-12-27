@@ -191,7 +191,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                                 const SizedBox(height: 12),
                         Center(
                           child: TextButton(
-                            onPressed: () => context.push('/register'),
+                            onPressed: () => context.push('/consent'),
                             child: Text(
                               t.auth_register,
                               style: const TextStyle(

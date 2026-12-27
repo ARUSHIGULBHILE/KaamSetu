@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:kaamsetu/l10n/app_localizations.dart';
 import '../../core/auth_state.dart';
+import '../../core/locale_state.dart';
 import '../../core/theme.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -16,15 +17,19 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    _next(context.read<AuthState>());
+    _next(context.read<AuthState>(), context.read<LocaleState>());
   }
 
-  Future<void> _next(AuthState auth) async {
+  Future<void> _next(AuthState auth, LocaleState locale) async {
     await Future.delayed(const Duration(milliseconds: 2000));
     while (auth.loading) {
       await Future.delayed(const Duration(milliseconds: 100));
     }
     if (!mounted) return;
+    if (!auth.isLoggedIn && !locale.chosen) {
+      context.go('/language');
+      return;
+    }
     context.go(auth.isLoggedIn ? '/home' : '/login');
   }
 

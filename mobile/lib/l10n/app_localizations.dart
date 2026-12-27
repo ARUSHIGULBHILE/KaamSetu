@@ -1030,6 +1030,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please write a few words'**
   String get report_reason_short;
+
+  /// No description provided for @consent_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you start'**
+  String get consent_title;
+
+  /// No description provided for @consent_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Please read how KaamSetu uses your information.'**
+  String get consent_intro;
+
+  /// No description provided for @consent_point_1.
+  ///
+  /// In en, this message translates to:
+  /// **'We keep your name, phone number, village and skills so we can match you with work.'**
+  String get consent_point_1;
+
+  /// No description provided for @consent_point_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number is shown to the other person only after an application is accepted.'**
+  String get consent_point_2;
+
+  /// No description provided for @consent_point_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment is settled directly between worker and employer, outside the app.'**
+  String get consent_point_3;
+
+  /// No description provided for @consent_point_4.
+  ///
+  /// In en, this message translates to:
+  /// **'You can delete your account at any time from your profile.'**
+  String get consent_point_4;
+
+  /// No description provided for @consent_continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get consent_continue;
 }
 
 class _AppLocalizationsDelegate

@@ -482,4 +482,29 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get report_reason_short => 'कृपया थोडक्यात लिहा';
+
+  @override
+  String get consent_title => 'सुरू करण्यापूर्वी';
+
+  @override
+  String get consent_intro => 'कामसेतू तुमची माहिती कशी वापरते ते कृपया वाचा.';
+
+  @override
+  String get consent_point_1 =>
+      'तुम्हाला कामाशी जोडण्यासाठी आम्ही तुमचे नाव, फोन नंबर, गाव आणि कौशल्ये जतन करतो.';
+
+  @override
+  String get consent_point_2 =>
+      'अर्ज स्वीकारल्यानंतरच तुमचा फोन नंबर समोरच्या व्यक्तीला दिसतो.';
+
+  @override
+  String get consent_point_3 =>
+      'मजुरीचा व्यवहार कामगार आणि मालक थेट आपापसात करतात, अॅपच्या बाहेर.';
+
+  @override
+  String get consent_point_4 =>
+      'तुम्ही कधीही प्रोफाइलमधून तुमचे खाते हटवू शकता.';
+
+  @override
+  String get consent_continue => 'पुढे जा';
 }

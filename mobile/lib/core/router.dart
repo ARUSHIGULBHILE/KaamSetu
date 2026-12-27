@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'auth_state.dart';
 import '../features/auth/splash_screen.dart';
+import '../features/auth/language_screen.dart';
+import '../features/auth/consent_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/register_screen.dart';
 import '../features/auth/change_password_screen.dart';
@@ -22,7 +24,10 @@ GoRouter buildRouter(AuthState auth) => GoRouter(
         final loc = state.matchedLocation;
         if (loc == '/splash') return null;
         if (auth.loading) return null;
-        final onAuthPage = loc == '/login' || loc == '/register';
+        final onAuthPage = loc == '/login' ||
+            loc == '/register' ||
+            loc == '/language' ||
+            loc == '/consent';
         if (!auth.isLoggedIn) return onAuthPage ? null : '/login';
         if (auth.user?.mustChangePassword == true &&
             loc != '/change-password') {
@@ -33,8 +38,13 @@ GoRouter buildRouter(AuthState auth) => GoRouter(
       },
       routes: [
         GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
+        GoRoute(path: '/language', builder: (_, _) => const LanguageScreen()),
+        GoRoute(path: '/consent', builder: (_, _) => const ConsentScreen()),
         GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
-        GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
+        GoRoute(
+          path: '/register',
+          builder: (_, s) => RegisterScreen(consentAccepted: s.extra == true),
+        ),
         GoRoute(
           path: '/change-password',
           builder: (_, _) => const ChangePasswordScreen(),
