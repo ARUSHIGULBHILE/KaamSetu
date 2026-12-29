@@ -507,4 +507,31 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get consent_continue => 'पुढे जा';
+
+  @override
+  String get employer_edit_job => 'काम बदला';
+
+  @override
+  String get employer_save_changes => 'बदल जतन करा';
+
+  @override
+  String get employer_updated => 'काम अद्ययावत केले';
+
+  @override
+  String get employer_edit_only_open => 'फक्त खुली कामे बदलता येतात';
+
+  @override
+  String get profile_view => 'प्रोफाइल पहा';
+
+  @override
+  String get profile_reviews => 'अभिप्राय';
+
+  @override
+  String get reviews_none => 'अजून अभिप्राय नाहीत';
+
+  @override
+  String get reviews_unavailable => 'सध्या अभिप्राय उपलब्ध नाहीत';
+
+  @override
+  String get public_profile_title => 'प्रोफाइल';
 }

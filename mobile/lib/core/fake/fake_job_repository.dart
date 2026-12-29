@@ -1,3 +1,4 @@
+import '../api_error.dart';
 import '../models/job.dart';
 import '../repositories/job_repository.dart';
 
@@ -17,7 +18,7 @@ class FakeJobRepository implements JobRepository {
       'district': 'Sangli',
       'taluka': 'Tasgaon',
       'village': 'Savalaj',
-      'jobDate': '2026-12-15',
+      'jobDate': '2026-12-30',
       'workersRequired': 5,
       'acceptedCount': 2,
       'status': 'OPEN',
@@ -34,7 +35,7 @@ class FakeJobRepository implements JobRepository {
       'district': 'Sangli',
       'taluka': 'Miraj',
       'village': 'Bedag',
-      'jobDate': '2026-12-18',
+      'jobDate': '2027-01-02',
       'workersRequired': 2,
       'acceptedCount': 0,
       'status': 'OPEN',
@@ -51,7 +52,7 @@ class FakeJobRepository implements JobRepository {
       'district': 'Satara',
       'taluka': 'Karad',
       'village': 'Malkapur',
-      'jobDate': '2026-12-20',
+      'jobDate': '2027-01-05',
       'workersRequired': 1,
       'acceptedCount': 0,
       'status': 'OPEN',
@@ -118,6 +119,18 @@ class FakeJobRepository implements JobRepository {
     };
     _fixtures.insert(0, job);
     return Job.fromJson(job);
+  }
+
+  @override
+  Future<Job> updateJob(int id, Map<String, dynamic> body) async {
+    await _delay();
+    final i = _fixtures.indexWhere((j) => j['id'] == id);
+    if (i < 0) throw const ApiError('NOT_FOUND', 'Job not found', 404);
+    if (_fixtures[i]['status'] != 'OPEN') {
+      throw const ApiError('INVALID_STATE', 'Only open jobs can be edited', 409);
+    }
+    _fixtures[i] = {..._fixtures[i], ...body};
+    return Job.fromJson(_fixtures[i]);
   }
 
   @override

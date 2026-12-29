@@ -1072,6 +1072,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue'**
   String get consent_continue;
+
+  /// No description provided for @employer_edit_job.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit job'**
+  String get employer_edit_job;
+
+  /// No description provided for @employer_save_changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get employer_save_changes;
+
+  /// No description provided for @employer_updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Job updated'**
+  String get employer_updated;
+
+  /// No description provided for @employer_edit_only_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Only open jobs can be edited'**
+  String get employer_edit_only_open;
+
+  /// No description provided for @profile_view.
+  ///
+  /// In en, this message translates to:
+  /// **'View profile'**
+  String get profile_view;
+
+  /// No description provided for @profile_reviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get profile_reviews;
+
+  /// No description provided for @reviews_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet'**
+  String get reviews_none;
+
+  /// No description provided for @reviews_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews are not available right now'**
+  String get reviews_unavailable;
+
+  /// No description provided for @public_profile_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get public_profile_title;
 }
 
 class _AppLocalizationsDelegate

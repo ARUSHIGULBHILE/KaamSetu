@@ -23,13 +23,13 @@ class HttpJobRepository implements JobRepository {
     DateTime? fromDate,
     int page = 0,
   }) async {
-        final data = await api.get('/api/jobs', query: {
-      'category': ?category,
-      'district': ?district,
-      'taluka': ?taluka,
-      'q': ?((q != null && q.isNotEmpty) ? q : null),
-      'minWage': ?minWage,
-      'dateFrom': ?(fromDate == null ? null : _date(fromDate)),
+    final data = await api.get('/api/jobs', query: {
+      if (category != null) 'category': category,
+      if (district != null) 'district': district,
+      if (taluka != null) 'taluka': taluka,
+      if (q != null && q.isNotEmpty) 'q': q,
+      if (minWage != null) 'minWage': minWage,
+      if (fromDate != null) 'dateFrom': _date(fromDate),
       'page': page,
       'size': 20,
     });
@@ -47,6 +47,10 @@ class HttpJobRepository implements JobRepository {
   @override
   Future<Job> createJob(Map<String, dynamic> body) async =>
       Job.fromJson(await api.post('/api/jobs', body));
+
+  @override
+  Future<Job> updateJob(int id, Map<String, dynamic> body) async =>
+      Job.fromJson(await api.put('/api/jobs/$id', body));
 
   @override
   Future<void> cancelJob(int id) async => api.post('/api/jobs/$id/cancel');

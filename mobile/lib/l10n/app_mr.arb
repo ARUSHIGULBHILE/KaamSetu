@@ -163,5 +163,14 @@
   "consent_point_2": "अर्ज स्वीकारल्यानंतरच तुमचा फोन नंबर समोरच्या व्यक्तीला दिसतो.",
   "consent_point_3": "मजुरीचा व्यवहार कामगार आणि मालक थेट आपापसात करतात, अॅपच्या बाहेर.",
   "consent_point_4": "तुम्ही कधीही प्रोफाइलमधून तुमचे खाते हटवू शकता.",
-  "consent_continue": "पुढे जा"
+  "consent_continue": "पुढे जा",
+    "employer_edit_job": "काम बदला",
+  "employer_save_changes": "बदल जतन करा",
+  "employer_updated": "काम अद्ययावत केले",
+  "employer_edit_only_open": "फक्त खुली कामे बदलता येतात",
+  "profile_view": "प्रोफाइल पहा",
+  "profile_reviews": "अभिप्राय",
+  "reviews_none": "अजून अभिप्राय नाहीत",
+  "reviews_unavailable": "सध्या अभिप्राय उपलब्ध नाहीत",
+  "public_profile_title": "प्रोफाइल"
 }

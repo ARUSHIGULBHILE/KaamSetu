@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'auth_state.dart';
+import 'models/job.dart';
 import '../features/auth/splash_screen.dart';
 import '../features/auth/language_screen.dart';
 import '../features/auth/consent_screen.dart';
@@ -10,6 +11,7 @@ import '../features/auth/register_screen.dart';
 import '../features/auth/change_password_screen.dart';
 import '../features/help/help_screen.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/profile/public_profile_screen.dart';
 import '../features/worker/job_list_screen.dart';
 import '../features/worker/job_detail_screen.dart';
 import '../features/worker/my_applications_screen.dart';
@@ -52,7 +54,16 @@ GoRouter buildRouter(AuthState auth) => GoRouter(
         GoRoute(path: '/help', builder: (_, _) => const HelpScreen()),
         GoRoute(path: '/home', builder: (_, _) => const RoleHome()),
         GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen()),
+        GoRoute(
+          path: '/users/:id',
+          builder: (_, s) =>
+              PublicProfileScreen(userId: int.parse(s.pathParameters['id']!)),
+        ),
         GoRoute(path: '/post-job', builder: (_, _) => const PostJobScreen()),
+        GoRoute(
+          path: '/edit-job',
+          builder: (_, s) => PostJobScreen(job: s.extra as Job?),
+        ),
         GoRoute(
           path: '/jobs/:id/applicants',
           builder: (_, s) =>

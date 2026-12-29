@@ -508,4 +508,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get consent_continue => 'Continue';
+
+  @override
+  String get employer_edit_job => 'Edit job';
+
+  @override
+  String get employer_save_changes => 'Save changes';
+
+  @override
+  String get employer_updated => 'Job updated';
+
+  @override
+  String get employer_edit_only_open => 'Only open jobs can be edited';
+
+  @override
+  String get profile_view => 'View profile';
+
+  @override
+  String get profile_reviews => 'Reviews';
+
+  @override
+  String get reviews_none => 'No reviews yet';
+
+  @override
+  String get reviews_unavailable => 'Reviews are not available right now';
+
+  @override
+  String get public_profile_title => 'Profile';
 }

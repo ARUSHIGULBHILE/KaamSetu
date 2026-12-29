@@ -355,6 +355,22 @@ class _EmployerJobCard extends StatelessWidget {
                   onPressed: () => _confirmCancel(context),
                   child: Text(t.employer_cancel_job),
                 ),
+                              if (job.status == 'OPEN')
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(0, 44),
+                    foregroundColor: KColors.green,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14)),
+                  ),
+                  onPressed: () async {
+                    final state = context.read<EmployerJobsState>();
+                    await context.push('/edit-job', extra: job);
+                    state.load();
+                  },
+                  icon: const Icon(Icons.edit_outlined, size: 18),
+                  label: Text(t.employer_edit_job),
+                ),
             ],
           ),
         ],

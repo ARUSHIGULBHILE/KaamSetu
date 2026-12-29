@@ -5,11 +5,13 @@ import 'package:kaamsetu/l10n/app_localizations.dart';
 import '../../core/api_error.dart';
 import '../../core/auth_state.dart';
 import '../../core/di.dart';
+import '../../core/models/job.dart';
 import '../../core/theme.dart';
 import '../../shared/categories.dart';
 
 class PostJobScreen extends StatefulWidget {
-  const PostJobScreen({super.key});
+  final Job? job;
+  const PostJobScreen({super.key, this.job});
 
   @override
   State<PostJobScreen> createState() => _PostJobScreenState();
@@ -17,9 +19,9 @@ class PostJobScreen extends StatefulWidget {
 
 class _PostJobScreenState extends State<PostJobScreen> {
   final _form = GlobalKey<FormState>();
-  final _title = TextEditingController();
-  final _desc = TextEditingController();
-  final _wage = TextEditingController();
+  late final TextEditingController _title;
+  late final TextEditingController _desc;
+  late final TextEditingController _wage;
   late final TextEditingController _district;
   late final TextEditingController _taluka;
   late final TextEditingController _village;
@@ -32,13 +34,25 @@ class _PostJobScreenState extends State<PostJobScreen> {
   int _step = 1;
   bool _busy = false;
 
+  bool get _editing => widget.job != null;
+
   @override
   void initState() {
     super.initState();
+    final j = widget.job;
     final u = context.read<AuthState>().user;
-    _district = TextEditingController(text: u?.district ?? '');
-    _taluka = TextEditingController(text: u?.taluka ?? '');
-    _village = TextEditingController(text: u?.village ?? '');
+    _title = TextEditingController(text: j?.title ?? '');
+    _desc = TextEditingController(text: j?.description ?? '');
+    _wage = TextEditingController(text: j == null ? '' : '${j.wage}');
+    _district = TextEditingController(text: j?.district ?? u?.district ?? '');
+    _taluka = TextEditingController(text: j?.taluka ?? u?.taluka ?? '');
+    _village = TextEditingController(text: j?.village ?? u?.village ?? '');
+    if (j != null) {
+      _category = j.category;
+      _wageType = j.wageType;
+      _workers = j.workersRequired;
+      _date = j.jobDate;
+    }
   }
 
   @override
@@ -54,10 +68,13 @@ class _PostJobScreenState extends State<PostJobScreen> {
 
   Future<void> _pickDate() async {
     final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final cur = _date;
+    final first = (cur != null && cur.isBefore(today)) ? cur : today;
     final picked = await showDatePicker(
       context: context,
-      initialDate: _date ?? now,
-      firstDate: DateTime(now.year, now.month, now.day),
+      initialDate: cur ?? today,
+      firstDate: first,
       lastDate: DateTime(now.year + 2),
     );
     if (picked != null) {
@@ -77,12 +94,25 @@ class _PostJobScreenState extends State<PostJobScreen> {
     if (ok && _date != null) setState(() => _step = 2);
   }
 
+  String _errorText(AppLocalizations t, ApiError e) {
+    switch (e.code) {
+      case 'INVALID_STATE':
+        return t.employer_edit_only_open;
+      case 'NETWORK':
+        return t.common_no_network;
+      case 'TIMEOUT':
+        return t.common_server_waking;
+      default:
+        return t.common_something_wrong;
+    }
+  }
+
   Future<void> _publish() async {
     final t = AppLocalizations.of(context)!;
     final repo = context.read<Deps>().jobs;
     setState(() => _busy = true);
     try {
-      await repo.createJob({
+      final body = {
         'title': _title.text.trim(),
         'description': _desc.text.trim(),
         'category': _category,
@@ -93,18 +123,17 @@ class _PostJobScreenState extends State<PostJobScreen> {
         'village': _village.text.trim(),
         'jobDate': _iso(_date!),
         'workersRequired': _workers,
-      });
+      };
+      if (_editing) {
+        await repo.updateJob(widget.job!.id, body);
+      } else {
+        await repo.createJob(body);
+      }
       if (!mounted) return;
-      _toast(t.employer_published);
+      _toast(_editing ? t.employer_updated : t.employer_published);
       context.pop();
     } on ApiError catch (e) {
-      if (mounted) {
-        _toast(e.code == 'NETWORK'
-            ? t.common_no_network
-            : e.code == 'TIMEOUT'
-                ? t.common_server_waking
-                : t.common_something_wrong);
-      }
+      if (mounted) _toast(_errorText(t, e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -147,6 +176,7 @@ class _PostJobScreenState extends State<PostJobScreen> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
+    final firstTitle = _editing ? t.employer_edit_job : t.employer_step1;
     return PopScope(
       canPop: _step == 1,
       onPopInvokedWithResult: (didPop, _) {
@@ -154,7 +184,7 @@ class _PostJobScreenState extends State<PostJobScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(_step == 1 ? t.employer_step1 : t.employer_step2),
+          title: Text(_step == 1 ? firstTitle : t.employer_step2),
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(6),
             child: LinearProgressIndicator(
@@ -367,7 +397,7 @@ class _PostJobScreenState extends State<PostJobScreen> {
                       strokeWidth: 2, color: Colors.white),
                 )
               : const Icon(Icons.check_circle_outline),
-          label: Text(t.employer_publish),
+          label: Text(_editing ? t.employer_save_changes : t.employer_publish),
         ),
         const SizedBox(height: 12),
         OutlinedButton(

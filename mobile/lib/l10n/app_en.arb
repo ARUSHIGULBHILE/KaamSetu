@@ -163,5 +163,14 @@
   "consent_point_2": "Your phone number is shown to the other person only after an application is accepted.",
   "consent_point_3": "Payment is settled directly between worker and employer, outside the app.",
   "consent_point_4": "You can delete your account at any time from your profile.",
-  "consent_continue": "Continue"
+  "consent_continue": "Continue",
+    "employer_edit_job": "Edit job",
+  "employer_save_changes": "Save changes",
+  "employer_updated": "Job updated",
+  "employer_edit_only_open": "Only open jobs can be edited",
+  "profile_view": "View profile",
+  "profile_reviews": "Reviews",
+  "reviews_none": "No reviews yet",
+  "reviews_unavailable": "Reviews are not available right now",
+  "public_profile_title": "Profile"
 }

@@ -13,6 +13,7 @@ abstract class JobRepository {
   Future<Job> getJob(int id);
   Future<List<Job>> myJobs();
   Future<Job> createJob(Map<String, dynamic> body);
+  Future<Job> updateJob(int id, Map<String, dynamic> body);
   Future<void> cancelJob(int id);
   Future<void> completeJob(int id);
 }

@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import '../../shared/rating_sheet.dart';
 import '../../shared/report_dialog.dart';
 import 'package:material_ui/material_ui.dart';
@@ -463,6 +464,11 @@ class _ApplicantsScreenState extends State<ApplicantsScreen> {
                   ),
                   icon: const Icon(Icons.flag_outlined, size: 18),
                   label: Text(t.report_user),
+                ),
+                                TextButton.icon(
+                  onPressed: () => context.push('/users/${w.id}'),
+                  icon: const Icon(Icons.person_outline, size: 18),
+                  label: Text(t.profile_view),
                 ),
               ],
             ),
