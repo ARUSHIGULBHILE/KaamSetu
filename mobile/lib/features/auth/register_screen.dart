@@ -48,13 +48,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
       case 'INVALID_INVITE':
         return t.auth_invite_invalid;
       case 'CONSENT_REQUIRED':
-        return t.auth_consent_required;
+        return e.message.trim().isNotEmpty
+            ? e.message
+            : t.auth_consent_required;
+      case 'VALIDATION_FAILED':
+        return e.message.trim().isNotEmpty
+            ? e.message
+            : t.common_something_wrong;
       case 'TIMEOUT':
         return t.common_server_waking;
       case 'NETWORK':
         return t.common_no_network;
       default:
-        return t.common_something_wrong;
+        return e.message.trim().isNotEmpty
+            ? e.message
+            : t.common_something_wrong;
     }
   }
 
@@ -79,8 +87,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
         'taluka': _taluka.text.trim(),
         'village': _village.text.trim(),
         'inviteCode': _invite.text.trim(),
-                'consentVersion': 'v1.0',
-        'ageConfirmed': true,
+        if (_consent) 'consentVersion': 'v1.0',
+        'ageConfirmed': _age,
       });
     } on ApiError catch (e) {
       if (mounted) setState(() => _error = _message(e));
