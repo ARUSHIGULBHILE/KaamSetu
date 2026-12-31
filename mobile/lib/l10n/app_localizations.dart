@@ -806,7 +806,7 @@ abstract class AppLocalizations {
   /// No description provided for @account_password_short.
   ///
   /// In en, this message translates to:
-  /// **'Use at least 6 characters'**
+  /// **'Use at least 8 characters'**
   String get account_password_short;
 
   /// No description provided for @account_password_mismatch.
@@ -1126,6 +1126,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile'**
   String get public_profile_title;
+
+  /// No description provided for @applied_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Application sent'**
+  String get applied_title;
+
+  /// No description provided for @applied_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your application was sent. The employer will accept or decline it.'**
+  String get applied_body;
+
+  /// No description provided for @applied_next_title.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens next?'**
+  String get applied_next_title;
+
+  /// No description provided for @applied_next_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Open My Applications to see when the employer has decided. If you are accepted, you will see the phone number.'**
+  String get applied_next_body;
+
+  /// No description provided for @applied_view.
+  ///
+  /// In en, this message translates to:
+  /// **'View my applications'**
+  String get applied_view;
+
+  /// No description provided for @applied_back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to jobs'**
+  String get applied_back;
 }
 
 class _AppLocalizationsDelegate

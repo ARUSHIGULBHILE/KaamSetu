@@ -1,3 +1,4 @@
+import '../features/worker/application_sent_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -43,6 +44,10 @@ GoRouter buildRouter(AuthState auth) => GoRouter(
         GoRoute(path: '/language', builder: (_, _) => const LanguageScreen()),
         GoRoute(path: '/consent', builder: (_, _) => const ConsentScreen()),
         GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
+                GoRoute(
+          path: '/applied',
+          builder: (_, _) => const ApplicationSentScreen(),
+        ),
         GoRoute(
           path: '/register',
           builder: (_, s) => RegisterScreen(consentAccepted: s.extra == true),

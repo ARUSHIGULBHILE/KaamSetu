@@ -39,7 +39,7 @@ class _JobDetailScreenState extends State<JobDetailScreen> {
     setState(() => _applying = true);
     try {
       await apps.apply(widget.jobId);
-      _toast(t.worker_applied);
+      if (mounted) context.push('/applied');
     } on ApiError catch (e) {
       _toast(switch (e.code) {
         'ALREADY_APPLIED' => t.worker_already_applied,

@@ -172,5 +172,12 @@
   "profile_reviews": "Reviews",
   "reviews_none": "No reviews yet",
   "reviews_unavailable": "Reviews are not available right now",
-  "public_profile_title": "Profile"
+  "public_profile_title": "Profile",
+  "account_password_short": "Use at least 8 characters",
+    "applied_title": "Application sent",
+  "applied_body": "Your application was sent. The employer will accept or decline it.",
+  "applied_next_title": "What happens next?",
+  "applied_next_body": "Open My Applications to see when the employer has decided. If you are accepted, you will see the phone number.",
+  "applied_view": "View my applications",
+  "applied_back": "Back to jobs"
 }

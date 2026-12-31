@@ -365,7 +365,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get account_confirm_password => 'Confirm new password';
 
   @override
-  String get account_password_short => 'Use at least 6 characters';
+  String get account_password_short => 'Use at least 8 characters';
 
   @override
   String get account_password_mismatch => 'Passwords do not match';
@@ -535,4 +535,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get public_profile_title => 'Profile';
+
+  @override
+  String get applied_title => 'Application sent';
+
+  @override
+  String get applied_body =>
+      'Your application was sent. The employer will accept or decline it.';
+
+  @override
+  String get applied_next_title => 'What happens next?';
+
+  @override
+  String get applied_next_body =>
+      'Open My Applications to see when the employer has decided. If you are accepted, you will see the phone number.';
+
+  @override
+  String get applied_view => 'View my applications';
+
+  @override
+  String get applied_back => 'Back to jobs';
 }

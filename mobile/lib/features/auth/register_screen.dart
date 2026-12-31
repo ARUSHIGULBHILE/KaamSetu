@@ -60,7 +60,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       case 'NETWORK':
         return t.common_no_network;
       default:
-        return e.message.trim().isNotEmpty
+          return (e.code != 'UNKNOWN' && e.message.isNotEmpty)
             ? e.message
             : t.common_something_wrong;
     }
@@ -209,7 +209,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               Icons.lock_outline,
               obscure: true,
               validator: (v) =>
-                  (v == null || v.length < 6) ? t.auth_required : null,
+                  (v == null || v.length < 8) ? t.auth_required : null,
             ),
             _field(_district, t.auth_district, Icons.map_outlined),
             _field(_taluka, t.auth_taluka, Icons.place_outlined),

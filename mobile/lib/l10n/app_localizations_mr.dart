@@ -365,7 +365,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get account_confirm_password => 'नवीन पासवर्ड पुन्हा टाका';
 
   @override
-  String get account_password_short => 'किमान ६ अक्षरे वापरा';
+  String get account_password_short => 'किमान ८ अक्षरे वापरा';
 
   @override
   String get account_password_mismatch => 'पासवर्ड जुळत नाहीत';
@@ -534,4 +534,24 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get public_profile_title => 'प्रोफाइल';
+
+  @override
+  String get applied_title => 'अर्ज पाठवला';
+
+  @override
+  String get applied_body =>
+      'तुमचा अर्ज पाठवला गेला आहे. मालक तो स्वीकारतील किंवा नाकारतील.';
+
+  @override
+  String get applied_next_title => 'पुढे काय होईल?';
+
+  @override
+  String get applied_next_body =>
+      'मालकाने निर्णय घेतल्यावर तो माझे अर्ज मध्ये दिसेल. अर्ज स्वीकारला गेला तर तुम्हाला फोन नंबर दिसेल.';
+
+  @override
+  String get applied_view => 'माझे अर्ज पहा';
+
+  @override
+  String get applied_back => 'कामांकडे परत जा';
 }

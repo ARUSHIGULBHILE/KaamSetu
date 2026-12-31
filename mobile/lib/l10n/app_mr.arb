@@ -172,5 +172,12 @@
   "profile_reviews": "अभिप्राय",
   "reviews_none": "अजून अभिप्राय नाहीत",
   "reviews_unavailable": "सध्या अभिप्राय उपलब्ध नाहीत",
-  "public_profile_title": "प्रोफाइल"
+  "public_profile_title": "प्रोफाइल",
+  "account_password_short": "किमान ८ अक्षरे वापरा",
+    "applied_title": "अर्ज पाठवला",
+  "applied_body": "तुमचा अर्ज पाठवला गेला आहे. मालक तो स्वीकारतील किंवा नाकारतील.",
+  "applied_next_title": "पुढे काय होईल?",
+  "applied_next_body": "मालकाने निर्णय घेतल्यावर तो माझे अर्ज मध्ये दिसेल. अर्ज स्वीकारला गेला तर तुम्हाला फोन नंबर दिसेल.",
+  "applied_view": "माझे अर्ज पहा",
+  "applied_back": "कामांकडे परत जा"
 }
