@@ -23,13 +23,13 @@ class HttpJobRepository implements JobRepository {
     DateTime? fromDate,
     int page = 0,
   }) async {
-    final data = await api.get('/api/jobs', query: {
-      if (category != null) 'category': category,
-      if (district != null) 'district': district,
-      if (taluka != null) 'taluka': taluka,
-      if (q != null && q.isNotEmpty) 'q': q,
-      if (minWage != null) 'minWage': minWage,
-      if (fromDate != null) 'dateFrom': _date(fromDate),
+        final data = await api.get('/api/jobs', query: {
+      'category': ?category,
+      'district': ?district,
+      'taluka': ?taluka,
+      'q': ?((q != null && q.isNotEmpty) ? q : null),
+      'minWage': ?minWage,
+      'dateFrom': ?(fromDate == null ? null : _date(fromDate)),
       'page': page,
       'size': 20,
     });
